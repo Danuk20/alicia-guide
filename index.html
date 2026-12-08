@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alicia resort · Guest guide</title>
+<meta name="description" content="Alicia resort, Koh Rong: hours, Wi-Fi, WhatsApp and a travel guide to the island.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="assets/logo-240.png">
+<link rel="apple-touch-icon" href="assets/logo-240.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-long-beach.jpg">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --group:#F2F2F7;
+  --press:#E5E5EA;
+  --ink:#1B2452;
+  --ink-2:#4A5070;
+  --sep:#E3E4EA;
+  --gold:#E2A93B;
+  --green:#178A4C;
+  --green-bg:#E3F5EA;
+  --amber:#9A5B00;
+  --amber-bg:#FFF1D6;
+  --wa:#1FAF57;
+  --r:14px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --font:"Golos Text",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scrollbar-color:#C7C8D1 transparent}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:rgba(226,169,59,.35);color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px;border-radius:10px}
+svg.i{width:22px;height:22px;flex:none;fill:currentColor}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:clamp(300px,46svh,520px);background:#2A7F86}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.06);animation:settle 1.6s var(--ease) forwards}
+@keyframes settle{to{transform:none}}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,.28) 0%,rgba(10,18,40,0) 30%,rgba(10,18,40,0) 45%,rgba(10,18,40,.62) 100%)}
+.hero-top{position:absolute;z-index:30;top:calc(12px + env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:flex-end}
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 10px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:15px;font-weight:600;color:var(--ink);transition:transform .16s var(--ease)}
+.lang-btn:active{transform:scale(.96)}
+.lang-btn svg.i{width:19px;height:19px}
+.lang-btn svg.car{width:11px;height:11px;color:var(--ink-2);transition:transform .22s var(--ease)}
+.lang-btn[aria-expanded="true"] svg.car{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:208px;padding:6px;background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.08);transform-origin:top right;opacity:0;transform:scale(.94) translateY(-4px);visibility:hidden;pointer-events:none;transition:opacity .14s ease,transform .18s var(--ease),visibility 0s linear .18s}
+.lang-menu.open{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .16s ease,transform .22s var(--ease),visibility 0s}
+.lang-menu button{display:flex;align-items:center;gap:12px;width:100%;height:46px;padding:0 12px;border-radius:9px;font-size:16px;font-weight:500;color:var(--ink);text-align:left;transition:background-color .15s}
+.lang-menu button:active{background:var(--press)}
+@media (hover:hover) and (pointer:fine){.lang-menu button:hover{background:var(--group)}}
+.lang-menu .code{width:26px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.lang-menu svg.i{width:18px;height:18px;margin-left:auto;color:var(--ink);opacity:0}
+.lang-menu [aria-checked="true"]{font-weight:600}
+.lang-menu [aria-checked="true"] svg.i{opacity:1}
+.hero-title{position:absolute;z-index:2;left:20px;right:20px;bottom:44px;color:#fff;display:flex;align-items:flex-end;gap:14px}
+.hero-title img{width:64px;height:64px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.hero-title h1{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.hero-title p{font-size:16px;opacity:.92;margin-top:4px}
+
+/* ---------- Sheet ---------- */
+.sheet{position:relative;z-index:3;overflow-x:clip;margin-top:-24px;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 0 calc(110px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.seg-bar{position:sticky;top:0;z-index:10;background:var(--bg);border-radius:24px 24px 0 0;padding:12px 0 10px;padding-top:calc(12px + env(safe-area-inset-top))}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#EEEEF3;border-radius:12px;padding:3px}
+.seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:#fff;border-radius:9px;box-shadow:0 1px 3px rgba(10,18,40,.14),0 1px 1px rgba(10,18,40,.06);transition:transform .32s var(--ease)}
+.seg[data-active="island"]::before{transform:translateX(100%)}
+.seg button{position:relative;z-index:1;height:38px;font-size:15px;font-weight:600;color:var(--ink-2);transition:color .2s}
+.seg button[aria-selected="true"]{color:var(--ink)}
+
+.panel{display:none}
+.panel.on{display:block;animation:in .35s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+
+h2{font-size:22px;font-weight:700;letter-spacing:-.015em;line-height:1.2;margin:30px 4px 10px}
+h2 small{display:block;font-size:15px;font-weight:400;color:var(--ink-2);letter-spacing:0;margin-top:2px}
+
+/* Grouped list (iOS inset grouped) */
+.list{background:var(--group);border-radius:var(--r);overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:14px;min-height:60px;padding:11px 14px;width:100%;text-align:left;transition:background-color .15s}
+.row + .row::before,.item + .item > .row::before,.item + .row::before,.row + .item > .row::before{content:"";position:absolute;top:0;left:62px;right:0;height:1px;background:var(--sep)}
+a.row:active,summary.row:active{background:var(--press)}
+@media (hover:hover) and (pointer:fine){a.row:hover,summary.row:hover{background:#EAEAF0}}
+.tile{width:34px;height:34px;display:grid;place-items:center;color:var(--ink);flex:none}
+.tile svg.i{width:26px;height:26px}
+.body{flex:1;min-width:0}
+.body b{display:block;font-size:17px;font-weight:600;line-height:1.25}
+.body span{display:block;font-size:15px;color:var(--ink-2);line-height:1.35;margin-top:2px}
+.trail{flex:none;display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:16px}
+.trail .big{font-size:17px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.chev{width:16px;height:16px;color:#B5B7C4;stroke-width:2.4;transition:transform .25s var(--ease)}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.status svg.i{width:12px;height:12px;stroke-width:3}
+.status.open{color:var(--green);background:var(--green-bg)}
+.status.closed{color:var(--amber);background:var(--amber-bg)}
+.body .route{display:flex;width:fit-content;align-items:center;gap:7px;margin-top:6px;padding:4px 10px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--sep) inset;font-style:normal;font-size:15px;color:var(--ink);line-height:1.3}
+.body .route b{display:inline;font-size:15px;font-weight:600;line-height:1.3}
+.route svg.i{width:15px;height:15px;color:var(--ink-2)}
+.sub2{display:block;font-style:normal;color:var(--ink);margin-top:2px}
+.st{font-style:normal;font-weight:600}.st.open{color:var(--green)}.st.closed{color:var(--amber)}.st.idle{color:var(--ink-2);font-weight:500}
+
+.copy{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;box-shadow:0 0 0 1px var(--sep) inset;transition:transform .16s var(--ease),background-color .2s,color .2s}
+.copy:active{transform:scale(.96)}
+.copy svg.i{width:16px;height:16px;stroke-width:2.2}
+.pw{white-space:nowrap}
+@media (max-width:420px){.copy:not(.done):not(.fail) span{display:none}.copy:not(.done):not(.fail){width:40px;padding:0;justify-content:center}}
+.copy.done{background:var(--green);color:#fff;box-shadow:none}
+
+/* Expandable rows */
+details.item > summary{list-style:none;cursor:pointer}
+details.item > summary::-webkit-details-marker{display:none}
+details.item[open] .chev{transform:rotate(90deg)}
+.more{padding:2px 14px 16px 62px;animation:in .3s var(--ease)}
+.more ul{list-style:none;display:grid;gap:6px}
+.more li{font-size:16px;line-height:1.4;position:relative;padding-left:16px}
+.more li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.note{margin-top:10px;font-size:15px;line-height:1.4;color:var(--ink);background:#fff;padding:10px 12px;border-radius:10px}
+.note a{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.maplink{margin-top:12px;display:flex;align-items:center;gap:10px;padding:11px 12px;background:#fff;border-radius:12px;font-weight:600;font-size:16px;transition:transform .16s var(--ease)}
+.maplink:active,.ask:active{transform:scale(.98)}
+.ask{margin-top:12px;display:flex;align-items:center;gap:10px;padding:11px 12px;background:#fff;border-radius:12px;font-weight:600;font-size:16px;transition:transform .16s var(--ease)}
+.ask svg.i{width:20px;height:20px;color:var(--wa)}
+.ask svg.go{margin-left:auto;width:16px;height:16px;color:#B5B7C4}
+.ask + .maplink{margin-top:8px}
+.pw{font-weight:600;color:var(--ink);letter-spacing:.01em;-webkit-user-select:all;user-select:all}
+.maplink svg.i{width:18px;height:18px;color:var(--ink)}
+.maplink svg.go{margin-left:auto;width:16px;height:16px;color:#B5B7C4}
+
+/* Island */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 0;padding:2px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 15px;border-radius:999px;background:var(--group);font-size:15px;font-weight:600;color:var(--ink-2);transition:background-color .2s,color .2s,transform .16s var(--ease)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag,.body .tag{display:inline-flex;margin-top:0;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;background:#fff;color:var(--ink)}
+.tag.top{background:var(--gold);color:#3D2A00}
+.tag svg.i{width:14px;height:14px;margin-right:1px}
+.trail .pin{color:var(--ink-2)}
+
+footer{text-align:center;color:var(--ink-2);font-size:15px;padding:36px 16px 0}
+footer img{width:44px;height:44px;margin-bottom:8px}
+footer b{display:block;color:var(--ink);font-size:17px}
+footer .credit{display:block;margin-top:14px;font-size:12px;color:var(--ink-2)}
+footer .credit a{text-decoration:underline;text-underline-offset:2px}
+
+/* Contact bar */
+.bar{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -1px 0 var(--sep)}
+.bar .wrap{display:flex;gap:10px;padding:0;max-width:688px}
+.bar a{height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:17px;transition:transform .16s var(--ease),background-color .2s}
+.bar a:active{transform:scale(.97)}
+.bar .wa{flex:1;background:var(--wa);color:#fff}
+.bar .call{width:52px;background:var(--group);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.bar .wa:hover{background:#19994B}}
+
+@media (min-width:760px){
+  .hero{height:min(56vh,560px)}
+  .hero-title{left:max(24px,calc(50% - 344px));bottom:56px}
+  .hero-title h1{font-size:44px}
+  .hero-title img{width:80px;height:80px}
+  .wrap{padding:0 24px}
+  .sheet{margin-top:-32px;border-radius:28px 28px 0 0}
+}
+/* ---------- Motion ---------- */
+/* Arrival: photo settles, title sharpens, the sheet rises over the sea, WhatsApp slides up */
+.hero-title{animation:titleIn .9s var(--ease) .15s both}
+@keyframes titleIn{from{opacity:0;translate:0 14px;filter:blur(6px)}}
+.sheet{animation:sheetIn .8s var(--ease) .1s both}
+@keyframes sheetIn{from{translate:0 56px}}
+.bar{animation:barIn .6s var(--ease) .55s both}
+@keyframes barIn{from{transform:translateY(100%)}}
+.lang{animation:fadeIn .6s ease .4s both}
+@keyframes fadeIn{from{opacity:0}}
+
+/* Tabs: content arrives from the side of its tab */
+#p-resort.on{animation:fromL .34s var(--ease)}
+#p-island.on{animation:fromR .34s var(--ease)}
+@keyframes fromL{from{opacity:0;translate:-18px 0}}
+@keyframes fromR{from{opacity:0;translate:18px 0}}
+.boot .panel.on{animation:none}
+
+/* Filter: places come in as a list */
+#places .list > *{animation:rowIn .42s var(--ease) both}
+#places .list > :nth-child(2){animation-delay:35ms}
+#places .list > :nth-child(3){animation-delay:70ms}
+#places .list > :nth-child(4){animation-delay:105ms}
+#places .list > :nth-child(5){animation-delay:140ms}
+#places .list > :nth-child(n+6){animation-delay:175ms}
+@keyframes rowIn{from{opacity:0;translate:0 10px}}
+.boot #places .list > *{animation:none}
+
+/* Expand: height glides open where supported */
+@supports selector(::details-content){
+  :root{interpolate-size:allow-keywords}
+  details.item::details-content{block-size:0;overflow:hidden;transition:block-size .32s var(--ease),content-visibility .32s allow-discrete}
+  details.item[open]::details-content{block-size:auto}
+}
+
+/* Status dot */
+.st.open::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+
+/* Copy: check pops in */
+.copy.done svg{animation:pop .32s var(--ease)}
+@keyframes pop{from{transform:scale(.6) rotate(-12deg);opacity:0}}
+.seg button:active{transform:scale(.96)}
+.seg button{transition:background-color .2s,color .2s,transform .16s var(--ease)}
+
+/* Scroll: the photo drifts slower than the sheet */
+@supports (animation-timeline: scroll()){
+  .hero img.photo{animation:settle 1.6s var(--ease) forwards,drift linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 70svh}
+  @keyframes drift{to{translate:0 22%}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .hero img.photo{transform:none;translate:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bell" viewBox="0 0 256 256"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></symbol>
+  <symbol id="i-door" viewBox="0 0 256 256"><path d="M232,216H208V40a16,16,0,0,0-16-16H64A16,16,0,0,0,48,40V216H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16Zm-40,0H176V40h16ZM64,40h96V216H64Zm80,92a12,12,0,1,1-12-12A12,12,0,0,1,144,132Z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 256 256"><path d="M140,204a12,12,0,1,1-12-12A12,12,0,0,1,140,204ZM237.08,87A172,172,0,0,0,18.92,87,8,8,0,0,0,29.08,99.37a156,156,0,0,1,197.84,0A8,8,0,0,0,237.08,87ZM205,122.77a124,124,0,0,0-153.94,0A8,8,0,0,0,61,135.31a108,108,0,0,1,134.06,0,8,8,0,0,0,11.24-1.3A8,8,0,0,0,205,122.77Zm-32.26,35.76a76.05,76.05,0,0,0-89.42,0,8,8,0,0,0,9.42,12.94,60,60,0,0,1,70.58,0,8,8,0,1,0,9.42-12.94Z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 256 256"><path d="M254.07,106.79,208.53,53.73A16,16,0,0,0,196.26,48H32A16,16,0,0,0,16,64V176a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V112A8,8,0,0,0,254.07,106.79ZM230.59,104H176V64h20.26ZM104,104V64h56v40ZM88,64v40H32V64ZM80,200a16,16,0,1,1,16-16A16,16,0,0,1,80,200Zm112,0a16,16,0,1,1,16-16A16,16,0,0,1,192,200Zm31-24a32,32,0,0,0-62,0H111a32,32,0,0,0-62,0H32V120H240v56Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 256 256"><path d="M240,96a8,8,0,0,1-8,8H216v16a8,8,0,0,1-16,0V104H184a8,8,0,0,1,0-16h16V72a8,8,0,0,1,16,0V88h16A8,8,0,0,1,240,96ZM144,56h8v8a8,8,0,0,0,16,0V56h8a8,8,0,0,0,0-16h-8V32a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16Zm72.77,97a8,8,0,0,1,1.43,8A96,96,0,1,1,95.07,37.8a8,8,0,0,1,10.6,9.06A88.07,88.07,0,0,0,209.14,150.33,8,8,0,0,1,216.77,153Zm-19.39,14.88c-1.79.09-3.59.14-5.38.14A104.11,104.11,0,0,1,88,64c0-1.79,0-3.59.14-5.38A80,80,0,1,0,197.38,167.86Z"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 256 256"><path d="M216,128a39.3,39.3,0,0,0-6.27.5L175.49,37.19A8,8,0,0,0,168,32H136a8,8,0,0,0,0,16h26.46l32.3,86.13a40.13,40.13,0,0,0-18,25.87H136.54l-25-66.81A8,8,0,0,0,104,88H24a8,8,0,0,0,0,16h8v13.39A56.12,56.12,0,0,0,0,168a8,8,0,0,0,8,8h8.8a40,40,0,0,0,78.4,0h81.6A40,40,0,1,0,216,128ZM42.67,130.27A8,8,0,0,0,48,122.73V104H98.46l21,56H16.81A40.07,40.07,0,0,1,42.67,130.27ZM56,192a24,24,0,0,1-22.62-16H78.62A24,24,0,0,1,56,192Zm160,0a24,24,0,0,1-15.43-42.36l7.94,21.17a8,8,0,0,0,15-5.62L215.55,144H216a24,24,0,0,1,0,48Z"/></symbol>
+  <symbol id="i-wash" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208ZM128,64a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64Zm0,112a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176ZM200,68a12,12,0,1,1-12-12A12,12,0,0,1,200,68Zm-74.34,49.66-16,16a8,8,0,0,1-11.32-11.32l16-16a8,8,0,0,1,11.32,11.32Zm32-3.32a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32-11.32l32-32A8,8,0,0,1,157.66,114.34Z"/></symbol>
+  <symbol id="i-beach" viewBox="0 0 256 256"><path d="M238.25,229A8,8,0,0,1,227,230.25c-.37-.3-38.82-30.25-99-30.25S29.36,230,29,230.26a8,8,0,0,1-10-12.51c1.63-1.3,38.52-30.26,98.29-33.45A119.94,119.94,0,0,1,114,146.37c1.74-21.71,10.92-50.63,43-72.48A64.65,64.65,0,0,0,140.26,72c-19,.62-30.94,11.71-36.5,33.92A8,8,0,0,1,96,112a7.64,7.64,0,0,1-1.94-.24,8,8,0,0,1-5.82-9.7c9.25-36.95,33.11-45.42,51.5-46a81.48,81.48,0,0,1,21.68,2.45c-3.83-6.33-9.43-12.93-17.21-16.25-10-4.24-22.17-2.39-36.31,5.51a8,8,0,0,1-7.8-14c18.74-10.45,35.72-12.54,50.48-6.2,12.49,5.36,20.73,15.78,25.87,25,6.18-9.64,13.88-16.17,22.39-18.94,11.86-3.87,24.64-.72,38,9.37a8,8,0,0,1-9.64,12.76c-8.91-6.73-16.77-9.06-23.35-6.93-7.29,2.35-12.87,10-16.37,16.61A70.46,70.46,0,0,1,208,73.07c14.61,8.35,32,26.05,32,62.94a8,8,0,0,1-16,0c0-23.46-8.07-40-24-49a50.49,50.49,0,0,0-5.75-2.8,55.64,55.64,0,0,1,5.06,33.06,59.41,59.41,0,0,1-8.86,23.41,8,8,0,0,1-13.09-9.2c.74-1.09,16.33-24.38-3.26-49.37-27,15.21-41.89,37.25-44.16,65.59a104.27,104.27,0,0,0,3.83,36.44c62.65,1.81,101.52,32.33,103.2,33.66A8,8,0,0,1,238.25,229ZM24,140a28,28,0,1,1,28,28A28,28,0,0,1,24,140Zm16,0a12,12,0,1,0,12-12A12,12,0,0,0,40,140Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+  <symbol id="i-food" viewBox="0 0 256 256"><path d="M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 256 256"><path d="M230.14,58.87A8,8,0,0,0,224,56H62.68L56.6,22.57A8,8,0,0,0,48.73,16H24a8,8,0,0,0,0,16h18L67.56,172.29a24,24,0,0,0,5.33,11.27,28,28,0,1,0,44.4,8.44h45.42A27.75,27.75,0,0,0,160,204a28,28,0,1,0,28-28H91.17a8,8,0,0,1-7.87-6.57L80.13,152h116a24,24,0,0,0,23.61-19.71l12.16-66.86A8,8,0,0,0,230.14,58.87ZM104,204a12,12,0,1,1-12-12A12,12,0,0,1,104,204Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,200,204Zm4-74.57A8,8,0,0,1,196.1,136H77.22L65.59,72H214.41Z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 256 256"><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM128,216a72.08,72.08,0,0,1-72-72c0-57.23,55.47-105,72-118,16.53,13,72,60.75,72,118A72.08,72.08,0,0,1,128,216Zm55.89-62.66a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 256 256"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 256 256"><path d="M245.83,121.63a15.53,15.53,0,0,0-9.52-7.33,73.51,73.51,0,0,0-22.17-2.22c4-19.85,1-35.55-2.06-44.86a16.15,16.15,0,0,0-18.79-10.88,85.53,85.53,0,0,0-28.55,12.12,94.58,94.58,0,0,0-27.11-33.25,16.05,16.05,0,0,0-19.26,0A94.48,94.48,0,0,0,91.26,68.46,85.53,85.53,0,0,0,62.71,56.34,16.15,16.15,0,0,0,43.92,67.22c-3,9.31-6,25-2.06,44.86a73.51,73.51,0,0,0-22.17,2.22,15.53,15.53,0,0,0-9.52,7.33,16,16,0,0,0-1.6,12.27c3.39,12.57,13.8,36.48,45.33,55.32S113.13,208,128.05,208s42.67,0,74-18.78c31.53-18.84,41.94-42.75,45.33-55.32A16,16,0,0,0,245.83,121.63ZM59.14,72.14a.2.2,0,0,1,.23-.15A70.43,70.43,0,0,1,85.18,83.66,118.65,118.65,0,0,0,80,119.17c0,18.74,3.77,34,9.11,46.28A123.59,123.59,0,0,1,69.57,140C51.55,108.62,55.3,84,59.14,72.14Zm3,103.35C35.47,159.57,26.82,140.05,24,129.7a59.82,59.82,0,0,1,22.5-1.17,129.08,129.08,0,0,0,9.15,19.41,142.28,142.28,0,0,0,34,39.56A114.92,114.92,0,0,1,62.1,175.49ZM128,190.4c-9.33-6.94-32-28.23-32-71.23C96,76.7,118.38,55.24,128,48c9.62,7.26,32,28.72,32,71.19C160,162.17,137.33,183.46,128,190.4ZM170.82,83.66A70.43,70.43,0,0,1,196.63,72a.2.2,0,0,1,.23.15C200.7,84,204.45,108.62,186.43,140a123.32,123.32,0,0,1-19.54,25.48c5.34-12.26,9.11-27.54,9.11-46.28A118.65,118.65,0,0,0,170.82,83.66ZM232,129.72c-2.77,10.25-11.4,29.81-38.09,45.77a114.92,114.92,0,0,1-27.55,12,142.28,142.28,0,0,0,34-39.56,129.08,129.08,0,0,0,9.15-19.41A59.69,59.69,0,0,1,232,129.71Z"/></symbol>
+  <symbol id="i-wine" viewBox="0 0 256 256"><path d="M205.33,103.67,183.56,29.74A8,8,0,0,0,175.89,24H80.11a8,8,0,0,0-7.67,5.74L50.67,103.67a63.46,63.46,0,0,0,17.42,64.67A87.39,87.39,0,0,0,120,191.63V232H88a8,8,0,1,0,0,16h80a8,8,0,1,0,0-16H136V191.63a87.41,87.41,0,0,0,51.91-23.29A63.46,63.46,0,0,0,205.33,103.67ZM86.09,40h83.82L190,108.19c.09.3.17.6.25.9-21.42,7.68-45.54-1.6-58.63-8.23C106.43,88.11,86.43,86.49,71.68,88.93ZM177,156.65a71.69,71.69,0,0,1-98,0,47.55,47.55,0,0,1-13-48.46l.45-1.52c12-4.06,31.07-5.14,57.93,8.47,11.15,5.65,29.16,12.85,48.43,12.85a68.64,68.64,0,0,0,19.05-2.6A47.2,47.2,0,0,1,177,156.65Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 256 256"><path d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol>
+  <symbol id="i-go" viewBox="0 0 256 256"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 256 256"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 256 256"><path d="M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.23,98.72-25.08,3.83,3.32,7.48,7,11,10.57C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z"/></symbol>
+  <symbol id="i-sunrise" viewBox="0 0 256 256"><path d="M240,152H199.55a73.54,73.54,0,0,0,.45-8,72,72,0,0,0-144,0,73.54,73.54,0,0,0,.45,8H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM72,144a56,56,0,1,1,111.41,8H72.59A56.13,56.13,0,0,1,72,144Zm144,56a8,8,0,0,1-8,8H48a8,8,0,0,1,0-16H208A8,8,0,0,1,216,200ZM72.84,43.58a8,8,0,0,1,14.32-7.16l8,16a8,8,0,0,1-14.32,7.16Zm-56,48.84a8,8,0,0,1,10.74-3.57l16,8a8,8,0,0,1-7.16,14.31l-16-8A8,8,0,0,1,16.84,92.42Zm192,15.16a8,8,0,0,1,3.58-10.73l16-8a8,8,0,1,1,7.16,14.31l-16,8a8,8,0,0,1-10.74-3.58Zm-48-55.16,8-16a8,8,0,0,1,14.32,7.16l-8,16a8,8,0,1,1-14.32-7.16Z"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 256 256"><path d="M240,152H199.55a73.54,73.54,0,0,0,.45-8,72,72,0,0,0-144,0,73.54,73.54,0,0,0,.45,8H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM72,144a56,56,0,1,1,111.41,8H72.59A56.13,56.13,0,0,1,72,144Zm144,56a8,8,0,0,1-8,8H48a8,8,0,0,1,0-16H208A8,8,0,0,1,216,200ZM72.84,43.58a8,8,0,0,1,14.32-7.16l8,16a8,8,0,0,1-14.32,7.16Zm-56,48.84a8,8,0,0,1,10.74-3.57l16,8a8,8,0,0,1-7.16,14.31l-16-8A8,8,0,0,1,16.84,92.42Zm192,15.16a8,8,0,0,1,3.58-10.73l16-8a8,8,0,1,1,7.16,14.31l-16,8a8,8,0,0,1-10.74-3.58Zm-48-55.16,8-16a8,8,0,0,1,14.32,7.16l-8,16a8,8,0,1,1-14.32-7.16Z"/></symbol>
+  <symbol id="i-kayak" viewBox="0 0 256 256"><path d="M221.06,110.59,208,106.23V56a16,16,0,0,0-16-16H136V24a8,8,0,0,0-16,0V40H64A16,16,0,0,0,48,56v50.23l-13.06,4.36A16,16,0,0,0,24,125.77V152c0,61.54,97.89,86.72,102.06,87.76a8,8,0,0,0,3.88,0C134.11,238.72,232,213.54,232,152V125.77A16,16,0,0,0,221.06,110.59ZM64,56H192v44.9L130.53,80.41a8,8,0,0,0-5.06,0L64,100.9Zm152,96c0,24.91-23.68,43-43.55,53.83A228.13,228.13,0,0,1,128,223.72,226.85,226.85,0,0,1,83.81,206C47.6,186.35,40,165.79,40,152V125.77L120,99.1V168a8,8,0,0,0,16,0V99.1l80,26.67Z"/></symbol>
+<symbol id="i-globe" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z"/></symbol>
+<symbol id="i-down" viewBox="0 0 256 256"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></symbol>
+<symbol id="i-both" viewBox="0 0 256 256"><path d="M216.49,184.49l-32,32a12,12,0,0,1-17-17L179,188H48a12,12,0,0,1,0-24H179l-11.52-11.51a12,12,0,0,1,17-17l32,32A12,12,0,0,1,216.49,184.49Zm-145-64a12,12,0,0,0,17-17L77,92H208a12,12,0,0,0,0-24H77L88.49,56.49a12,12,0,0,0-17-17l-32,32a12,12,0,0,0,0,17Z"/></symbol>
+  <symbol id="i-to" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="hero-media"><img class="photo" src="assets/hero-long-beach.jpg" alt="Long Beach, Koh Rong" width="1920" height="1440"></div>
+  <div class="hero-top"><div class="lang"><button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"></button><div class="lang-menu" id="langMenu" role="menu" aria-label="Language"></div></div></div>
+  <div class="hero-title">
+    <img src="assets/logo-240.png" alt="Alicia resort logo" width="64" height="64">
+    <div><h1>Alicia resort</h1><p data-t="location"></p></div>
+  </div>
+</header>
+
+<main class="sheet">
+  <div class="seg-bar"><div class="wrap">
+    <div class="seg" id="seg" role="tablist" data-active="resort">
+      <button role="tab" id="tab-resort" aria-controls="p-resort" aria-selected="true" data-tab="resort" data-t="tabResort"></button>
+      <button role="tab" id="tab-island" aria-controls="p-island" aria-selected="false" data-tab="island" data-t="tabIsland"></button>
+    </div>
+  </div></div>
+
+  <div class="wrap">
+    <section class="panel on" id="p-resort" role="tabpanel" aria-labelledby="tab-resort">
+      <div class="list" id="essentials" style="margin-top:8px"></div>
+      <h2 data-t="services"></h2>
+      <div class="list" id="services"></div>
+      <h2>Coconut Beach<small data-t="coconutSub"></small></h2>
+      <div class="tags" id="coconutCap" style="margin:-2px 4px 12px"></div>
+      <div class="list" id="coconut"></div>
+    </section>
+
+    <section class="panel" id="p-island" role="tabpanel" aria-labelledby="tab-island">
+      <h2 data-t="islandTitle" style="margin-top:14px"></h2>
+      <div class="chips" id="chips" role="group"></div>
+      <div id="places"></div>
+    </section>
+
+    <footer><img src="assets/logo-240.png" alt="" width="44" height="44"><b data-t="bye"></b><span data-t="byeSub"></span><small class="credit"><span data-t="photo"></span>: <a href="https://commons.wikimedia.org/wiki/File:Long-beach-kog-rong-cambodia.jpg" target="_blank" rel="noopener">Long Beach, Koh Rong</a> · TomFitzhenry · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></footer>
+  </div>
+</main>
+
+<nav class="bar" aria-label="Contact"><div class="wrap" id="bar"></div></nav>
+
+<script>
+const C = { wa:"855978763944", wifiName:"Alicia resort", wifiPass:"Alicia9876" };
+const LANGS = [["en","EN","English"],["ru","RU","Русский"],["zh","中文","中文"],["fr","FR","Français"],["it","IT","Italiano"],["es","ES","Español"]];
+const UI = {
+  location:{en:"Koh Rong, Cambodia",ru:"Кох Ронг, Камбоджа",zh:"柬埔寨 · 高龙岛",fr:"Koh Rong, Cambodge",it:"Koh Rong, Cambogia",es:"Koh Rong, Camboya"},
+  tabResort:{en:"Resort",ru:"Отель",zh:"酒店",fr:"Hôtel",it:"Resort",es:"Hotel"},
+  tabIsland:{en:"Island",ru:"Остров",zh:"岛屿",fr:"Île",it:"Isola",es:"Isla"},
+  reception:{en:"Reception",ru:"Ресепшен",zh:"前台",fr:"Réception",it:"Reception",es:"Recepción"},
+  receptionSub:{en:"Need drinking water, fresh towels or an extra pillow? Just send us a message and we'll bring it over",ru:"Нужна вода, свежие полотенца или ещё одна подушка? Напишите нам — принесём",zh:"需要饮用水、干净毛巾或额外的枕头？给我们发消息，我们会为您送到房间",fr:"Besoin d'eau potable, de serviettes propres ou d'un oreiller supplémentaire ? Envoyez-nous simplement un message, nous vous l'apportons",it:"Avete bisogno di acqua, asciugamani puliti o un cuscino in più? Scriveteci un messaggio e ve li portiamo",es:"¿Necesita agua potable, toallas limpias o una almohada extra? Envíenos un mensaje y se lo llevamos"},
+  checkout:{en:"Check-out",ru:"Выезд",zh:"退房",fr:"Départ",it:"Check-out",es:"Salida"},
+  checkoutSub:{en:"We kindly ask you to check out by",ru:"Пожалуйста, освободите номер до",zh:"请于此时间前办理退房",fr:"Merci de libérer la chambre avant",it:"Vi preghiamo di lasciare la camera entro le",es:"Le rogamos dejar la habitación antes de las"},
+  wifi:{en:"Wi-Fi",ru:"Wi-Fi",zh:"Wi-Fi",fr:"Wi-Fi",it:"Wi-Fi",es:"Wi-Fi"},
+  copy:{en:"Copy",ru:"Копировать",zh:"复制",fr:"Copier",it:"Copia",es:"Copiar"},
+  copied:{en:"Copied",ru:"Готово",zh:"已复制",fr:"Copié",it:"Copiato",es:"Copiado"},
+  open:{en:"Open",ru:"Открыто",zh:"营业中",fr:"Ouvert",it:"Aperto",es:"Abierto"},
+  closed:{en:"Closed",ru:"Закрыто",zh:"已关闭",fr:"Fermé",it:"Chiuso",es:"Cerrado"},
+  services:{en:"Services",ru:"Услуги",zh:"服务",fr:"Services",it:"Servizi",es:"Servicios"},
+  free:{en:"Free",ru:"Бесплатно",zh:"免费",fr:"Gratuit",it:"Gratuito",es:"Gratis"},
+  coconutSub:{en:"A quiet beach just a 5–7 minute walk from the resort",ru:"Тихий пляж в 5–7 минутах пешком от отеля",zh:"距酒店步行仅 5–7 分钟的安静海滩",fr:"Une plage paisible à 5–7 minutes à pied de l'hôtel",it:"Una spiaggia tranquilla a 5–7 minuti a piedi dal resort",es:"Una playa tranquila a solo 5–7 minutos a pie del hotel"},
+  walk:{en:"5–7 min",ru:"5–7 мин",zh:"5–7 分钟",fr:"5–7 min",it:"5–7 min",es:"5–7 min"},
+  sunrise:{en:"Sunrise",ru:"Рассвет",zh:"日出",fr:"Lever du soleil",it:"Alba",es:"Amanecer"},
+  sunset:{en:"Sunset",ru:"Закат",zh:"日落",fr:"Coucher du soleil",it:"Tramonto",es:"Atardecer"},
+  top:{en:"Our favourite",ru:"Наш фаворит",zh:"我们最爱",fr:"Notre préféré",it:"Il nostro preferito",es:"Nuestro favorito"},
+  islandTitle:{en:"Koh Rong travel guide",ru:"Путеводитель по Кох Ронгу",zh:"高龙岛旅行指南",fr:"Guide de voyage de Koh Rong",it:"Guida di viaggio di Koh Rong",es:"Guía de viaje de Koh Rong"},
+  all:{en:"All",ru:"Все",zh:"全部",fr:"Tout",it:"Tutti",es:"Todo"},
+  beach:{en:"Beaches",ru:"Пляжи",zh:"海滩",fr:"Plages",it:"Spiagge",es:"Playas"},
+  village:{en:"Villages & nature",ru:"Деревни и природа",zh:"村庄与自然",fr:"Villages et nature",it:"Villaggi e natura",es:"Pueblos y naturaleza"},
+  food:{en:"Food & drinks",ru:"Еда и напитки",zh:"餐饮",fr:"Restaurants et bars",it:"Cibo e bevande",es:"Comida y bebida"},
+  map:{en:"Open in Maps",ru:"Открыть на карте",zh:"在地图中打开",fr:"Ouvrir dans Maps",it:"Apri in Maps",es:"Abrir en Maps"},
+  wa:{en:"Message us on WhatsApp",ru:"Написать нам в WhatsApp",zh:"通过 WhatsApp 联系我们",fr:"Écrivez-nous sur WhatsApp",it:"Scriveteci su WhatsApp",es:"Escríbanos por WhatsApp"},
+  call:{en:"Call",ru:"Позвонить",zh:"致电",fr:"Appeler",it:"Chiama",es:"Llamar"},
+  openUntil:{en:"Available until {t}",ru:"Работает до {t}",zh:"服务至 {t}",fr:"Disponible jusqu'à {t}",it:"Disponibile fino alle {t}",es:"Disponible hasta las {t}"},
+  opensAt:{en:"Available from {t}",ru:"Работает с {t}",zh:"{t} 起提供",fr:"Disponible à partir de {t}",it:"Disponibile dalle {t}",es:"Disponible desde las {t}"},
+  hours:{en:"Hours",ru:"Часы работы",zh:"营业时间",fr:"Horaires",it:"Orari",es:"Horario"},
+  net:{en:"Network",ru:"Сеть",zh:"网络",fr:"Réseau",it:"Rete",es:"Red"},
+  pass:{en:"Password",ru:"Пароль",zh:"密码",fr:"Mot de passe",it:"Password",es:"Contraseña"},
+  copyFail:{en:"Copy by hand",ru:"Скопируйте вручную",zh:"请手动复制",fr:"Copiez-le manuellement",it:"Copiatela a mano",es:"Cópiela manualmente"},
+  askReception:{en:"Message reception",ru:"Написать на ресепшен",zh:"联系前台",fr:"Écrire à la réception",it:"Scrivi alla reception",es:"Escribir a recepción"},
+  photo:{en:"Photo",ru:"Фото",zh:"图片",fr:"Photo",it:"Foto",es:"Foto"},
+  bye:{en:"We wish you a wonderful stay!",ru:"Желаем вам прекрасного отдыха!",zh:"祝您在岛上度过美好时光！",fr:"Nous vous souhaitons un merveilleux séjour !",it:"Vi auguriamo un soggiorno meraviglioso!",es:"¡Le deseamos una estancia maravillosa!"},
+  byeSub:{en:"Alicia resort · Koh Rong",ru:"Alicia resort · Кох Ронг",zh:"Alicia resort · 高龙岛",fr:"Alicia resort · Koh Rong",it:"Alicia resort · Koh Rong",es:"Alicia resort · Koh Rong"},
+};
+const SERVICES = [
+  {id:"cleaning",icon:"sparkle",c:"#7A5CC7",hours:[8,16],
+   title:{en:"Room cleaning",ru:"Уборка номера",zh:"客房清洁",fr:"Ménage de la chambre",it:"Pulizia della camera",es:"Limpieza de la habitación"},
+   sub:{en:"We'll tidy your room at a time that suits you",ru:"Приберём номер в удобное для вас время",zh:"在您方便的时间为您打扫房间",fr:"Nous faisons le ménage au moment qui vous convient",it:"Puliamo la camera quando vi è più comodo",es:"Limpiamos su habitación cuando le venga bien"},
+   pts:{en:["Fresh bed linen and towels","We'll restock your water, coffee and tea","Just message us on WhatsApp whenever suits you"],ru:["Поменяем постельное бельё и полотенца","Пополним воду, кофе и чай","Просто напишите нам в WhatsApp, когда вам удобно"],zh:["更换床单和毛巾","补充饮用水、咖啡和茶","方便时通过 WhatsApp 告诉我们即可"],fr:["Draps et serviettes propres","Nous réapprovisionnons l'eau, le café et le thé","Écrivez-nous simplement sur WhatsApp quand cela vous convient"],it:["Lenzuola e asciugamani puliti","Riforniamo acqua, caffè e tè","Basta scriverci su WhatsApp quando vi è comodo"],es:["Sábanas y toallas limpias","Reponemos agua, café y té","Solo tiene que escribirnos por WhatsApp cuando le venga bien"]},
+   ask:{label:{en:"Request cleaning",ru:"Заказать уборку",zh:"预约清洁",fr:"Demander le ménage",it:"Richiedi la pulizia",es:"Solicitar limpieza"},msg:{en:"Hello! Could you please clean our room? Room number: … Preferred time: ",ru:"Здравствуйте! Будем рады уборке номера. Номер комнаты: … Удобное время: ",zh:"您好！麻烦帮我们打扫房间。房间号：… 方便的时间：",fr:"Bonjour ! Pourriez-vous faire le ménage de notre chambre ? Numéro de chambre : … Heure souhaitée : ",it:"Buongiorno! Potreste pulire la nostra camera? Numero di camera: … Orario preferito: ",es:"¡Hola! ¿Podrían limpiar nuestra habitación? Número de habitación: … Hora preferida: "}}},
+  {id:"shuttle",icon:"bus",c:"#1C8F8A",hours:[6,17],free:true,
+   title:{en:"Free shuttle",ru:"Бесплатный трансфер",zh:"免费接驳车",fr:"Navette gratuite",it:"Navetta gratuita",es:"Traslado gratuito"},
+   route:{from:"Long Set Beach",to:{en:"Resort",ru:"Отель",zh:"酒店",fr:"Hôtel",it:"Resort",es:"Hotel"},both:true},
+   pts:{en:["We'll take you to Long Set Beach and bring you back","No fixed timetable — whenever suits you","Please message us about 30 minutes in advance"],ru:["Отвезём на Long Set Beach и заберём обратно","Ездим без расписания — когда удобно вам","Пожалуйста, напишите нам примерно за 30 минут"],zh:["送您前往 Long Set Beach，也可接您回酒店","无固定班次，按您的时间安排","请提前约 30 分钟告知我们"],fr:["Nous vous conduisons à Long Set Beach et venons vous rechercher","Pas d'horaires fixes — selon vos envies","Merci de nous écrire environ 30 minutes à l'avance"],it:["Vi accompagniamo a Long Set Beach e vi riportiamo indietro","Nessun orario fisso — quando vi è comodo","Scriveteci circa 30 minuti prima"],es:["Le llevamos a Long Set Beach y le traemos de vuelta","Sin horario fijo — cuando le venga bien","Escríbanos unos 30 minutos antes, por favor"]},
+   ask:{label:{en:"Book the shuttle",ru:"Заказать трансфер",zh:"预约接驳车",fr:"Réserver la navette",it:"Prenota la navetta",es:"Reservar el traslado"},msg:{en:"Hello! We'd like to book the shuttle. From: … To: … Time: ",ru:"Здравствуйте! Хотели бы заказать трансфер. Откуда: … Куда: … Во сколько: ",zh:"您好！我们想预约接驳车。出发地：… 目的地：… 时间：",fr:"Bonjour ! Nous souhaitons réserver la navette. Départ : … Destination : … Heure : ",it:"Buongiorno! Vorremmo prenotare la navetta. Da: … A: … Orario: ",es:"¡Hola! Nos gustaría reservar el traslado. Desde: … Hasta: … Hora: "}}},
+  {id:"tuktuk",icon:"moon",c:"#2B3A7A",hours:[22,1],price:"$5",idle:{en:"After {t}",ru:"После {t}",zh:"{t} 之后",fr:"Après {t}",it:"Dopo le {t}",es:"Después de las {t}"},
+   title:{en:"Night tuk-tuk",ru:"Ночной тук-тук",zh:"夜间嘟嘟车",fr:"Tuk-tuk de nuit",it:"Tuk-tuk notturno",es:"Tuk-tuk nocturno"},
+   route:{from:"Flipper Bar",to:{en:"Resort",ru:"Отель",zh:"酒店",fr:"Hôtel",it:"Resort",es:"Hotel"}},
+   pts:{en:["You'll find a tuk-tuk waiting at Flipper Bar","The ride to the resort is $5"],ru:["Тук-тук ждёт гостей у Flipper Bar","Поездка до отеля — $5"],zh:["嘟嘟车在 Flipper Bar 门口等候","回酒店车费 $5"],fr:["Un tuk-tuk vous attend au Flipper Bar","Le trajet jusqu'à l'hôtel coûte 5 $"],it:["Al Flipper Bar trovate un tuk-tuk ad aspettarvi","La corsa fino al resort costa 5 $"],es:["Encontrará un tuk-tuk esperando en el Flipper Bar","El trayecto hasta el hotel cuesta 5 $"]},
+   map:{name:"Flipper Bar",url:"https://maps.app.goo.gl/XE4G64qqKB7ynzXP9"}},
+  {id:"bike",icon:"bike",c:"#D9622B",price:{en:"$9 / 24h",ru:"$9 / сутки",zh:"$9 / 24小时",fr:"9 $ / 24 h",it:"9 $ / 24 ore",es:"9 $ / 24 h"},
+   title:{en:"Motorbike rental",ru:"Аренда мотобайка",zh:"摩托车租赁",fr:"Location de scooter",it:"Noleggio scooter",es:"Alquiler de moto"},
+   sub:{en:"Honda Airblade",ru:"Honda Airblade",zh:"本田 Airblade",fr:"Honda Airblade",it:"Honda Airblade",es:"Honda Airblade"},
+   pts:{en:["The bike comes with a full tank — please return it full as well","You'll find the gas station on the map below"],ru:["Мотобайк выдаём с полным баком — пожалуйста, верните его тоже с полным","Где заправиться — смотрите на карте ниже"],zh:["交车时油箱已加满，归还时也请加满","加油站位置见下方地图"],fr:["Le scooter est fourni avec le plein — merci de le rendre également avec le plein","La station-service est indiquée sur la carte ci-dessous"],it:["Lo scooter viene consegnato con il pieno — vi preghiamo di riportarlo con il pieno","Trovate il distributore sulla mappa qui sotto"],es:["La moto se entrega con el depósito lleno — por favor, devuélvala también llena","Encontrará la gasolinera en el mapa de abajo"]},
+   map:{name:{en:"Gas station",ru:"Заправка",zh:"加油站",fr:"Station-service",it:"Distributore di benzina",es:"Gasolinera"},url:"https://maps.app.goo.gl/vT4thbLHdoAdpEJr8"},
+   ask:{label:{en:"Rent a motorbike",ru:"Арендовать мотобайк",zh:"租摩托车",fr:"Louer un scooter",it:"Noleggia uno scooter",es:"Alquilar una moto"},msg:{en:"Hello! We'd like to rent a motorbike. Starting from: ",ru:"Здравствуйте! Хотели бы арендовать мотобайк. С какого числа и времени: ",zh:"您好！我们想租一辆摩托车。开始时间：",fr:"Bonjour ! Nous souhaitons louer un scooter. À partir de : ",it:"Buongiorno! Vorremmo noleggiare uno scooter. A partire da: ",es:"¡Hola! Nos gustaría alquilar una moto. A partir de: "}}},
+  {id:"laundry",icon:"wash",c:"#2F7CC9",
+   title:{en:"Laundry",ru:"Прачечная",zh:"洗衣",fr:"Laverie",it:"Lavanderia",es:"Lavandería"},
+   sub:{en:"On Long Set Beach, ready in about an hour",ru:"На Long Set Beach, стирка — около часа",zh:"位于 Long Set Beach，约 1 小时可取",fr:"Sur Long Set Beach, prêt en une heure environ",it:"A Long Set Beach, pronto in circa un'ora",es:"En Long Set Beach, lista en una hora aproximadamente"},
+   pts:{en:["Unfortunately we don't have a laundry at the resort","We recommend Koh Rong Wash & Dry on Long Set Beach — our free shuttle can take you there"],ru:["К сожалению, своей прачечной в отеле нет","Рекомендуем Koh Rong Wash & Dry на Long Set Beach — туда можно доехать на нашем бесплатном трансфере"],zh:["很抱歉，酒店暂无洗衣服务","推荐 Long Set Beach 的 Koh Rong Wash & Dry，可乘坐我们的免费接驳车前往"],fr:["Malheureusement, l'hôtel ne dispose pas de laverie","Nous vous recommandons Koh Rong Wash & Dry sur Long Set Beach — notre navette gratuite peut vous y conduire"],it:["Purtroppo il resort non ha una lavanderia","Vi consigliamo Koh Rong Wash & Dry a Long Set Beach — la nostra navetta gratuita può portarvi lì"],es:["Lamentablemente, el hotel no tiene lavandería","Le recomendamos Koh Rong Wash & Dry en Long Set Beach — nuestro traslado gratuito puede llevarle allí"]},
+   map:{name:"Koh Rong Wash & Dry",url:"https://maps.app.goo.gl/6MzUqewzP6B4w7UA9"}},
+];
+const NOTE = {en:"Reception closes at 10 PM. If anything urgent comes up, message us on WhatsApp first; if we don't reply, please {call}.",ru:"После 22:00 ресепшен не работает. Если случилось что-то срочное, напишите нам в WhatsApp, а если мы не ответим — {call}.",zh:"前台晚上 10 点后关闭。如遇紧急情况，请先通过 WhatsApp 联系我们；若未回复，请{call}。",fr:"La réception ferme à 22 h. En cas d'urgence, écrivez-nous d'abord sur WhatsApp ; si nous ne répondons pas, {call}.",it:"La reception chiude alle 22:00. In caso di urgenza, scriveteci prima su WhatsApp; se non rispondiamo, {call}.",es:"La recepción cierra a las 22:00. Si surge algo urgente, escríbanos primero por WhatsApp; si no respondemos, {call}."};
+const CALLW = {en:"call us on WhatsApp",ru:"позвоните нам в WhatsApp",zh:"通过 WhatsApp 给我们打电话",fr:"appelez-nous sur WhatsApp",it:"chiamateci su WhatsApp",es:"llámenos por WhatsApp"};
+const COCONUT = [
+  {name:"Amor Resort",sub:{en:"European cuisine, sea view and a pool",ru:"Европейская кухня, вид на море и бассейн",zh:"欧式料理，海景与泳池",fr:"Cuisine européenne, vue sur la mer et piscine",it:"Cucina europea, vista mare e piscina",es:"Cocina europea, vistas al mar y piscina"},url:"https://maps.app.goo.gl/bV8QudRGs12fvwWo8",icon:"food",c:"#C2582F"},
+  {name:"Nice Beach Bungalow",sub:{en:"Local cuisine",ru:"Ресторан местной кухни",zh:"当地风味餐厅",fr:"Cuisine locale",it:"Cucina locale",es:"Cocina local"},url:"https://maps.app.goo.gl/3i4Q2B3RaTYancx47",icon:"food",c:"#C2582F"},
+  {name:"Coconut Beach Bungalow",sub:{en:"A new restaurant with a beautiful view over the whole of Coconut Beach",ru:"Новый ресторан с красивым видом на весь Coconut Beach",zh:"新开的餐厅，可尽览 Coconut Beach 全景",fr:"Un nouveau restaurant avec une superbe vue sur toute la plage de Coconut Beach",it:"Un nuovo ristorante con una splendida vista su tutta Coconut Beach",es:"Un restaurante nuevo con una preciosa vista de todo Coconut Beach"},url:"https://maps.app.goo.gl/twj1CmPqASVT9Z4t7",icon:"food",c:"#C2582F"},
+  {name:{en:"Mini-market",ru:"Мини-маркет",zh:"小超市",fr:"Supérette",it:"Minimarket",es:"Minimercado"},sub:{en:"Snacks, drinks and everyday essentials",ru:"Снеки, напитки и всё необходимое",zh:"零食、饮料和日用品",fr:"En-cas, boissons et produits du quotidien",it:"Snack, bevande e beni di prima necessità",es:"Aperitivos, bebidas y artículos básicos"},url:"https://maps.app.goo.gl/iQ1GXNnE4PQz7ssU6",icon:"cart",c:"#4E7D3A"},
+];
+const PLACES = [
+  {cat:"beach",icon:"sunrise",name:"Coconut Beach",tags:["sunrise"],url:"https://maps.app.goo.gl/FrVzbvXy2F1dPPK68",d:{en:"A quiet beach near the resort — the best spot to watch the sunrise",ru:"Тихий пляж рядом с отелем — лучшее место, чтобы встретить рассвет",zh:"酒店附近的安静海滩，看日出的最佳地点",fr:"Une plage paisible près de l'hôtel — le meilleur endroit pour admirer le lever du soleil",it:"Una spiaggia tranquilla vicino al resort — il posto migliore per guardare l'alba",es:"Una playa tranquila cerca del hotel — el mejor lugar para ver el amanecer"}},
+  {cat:"beach",icon:"beach",name:"Long Set Beach",url:"https://maps.app.goo.gl/uQsVhUHpKu7JDs9k9",d:{en:"Plenty of restaurants, shops and activities — and fire shows are held right on the beach",ru:"Много ресторанов, магазинов и развлечений, а прямо на пляже проходят огненные шоу",zh:"餐厅、商店和娱乐活动众多，海滩上还会举办火舞表演",fr:"De nombreux restaurants, boutiques et activités — et des spectacles de feu ont lieu sur la plage",it:"Tanti ristoranti, negozi e attività — e sulla spiaggia si tengono spettacoli con il fuoco",es:"Muchos restaurantes, tiendas y actividades — y en la misma playa hay espectáculos de fuego"}},
+  {cat:"beach",icon:"sunset",name:"Lonely Beach",tags:["sunset"],url:"https://maps.app.goo.gl/hyKjzt4NsnHKoBg97",d:{en:"A beautiful beach with golden sand and a wonderful view of the neighbouring islands — a lovely spot for sunset",ru:"Красивый пляж с жёлтым песком и чудесным видом на соседние острова — хорошее место, чтобы встретить закат",zh:"美丽的金色沙滩，可远眺邻近岛屿，也是欣赏日落的好地方",fr:"Une belle plage de sable doré avec une vue magnifique sur les îles voisines — un bel endroit pour le coucher du soleil",it:"Una bella spiaggia di sabbia dorata con una vista meravigliosa sulle isole vicine — un ottimo posto per il tramonto",es:"Una playa preciosa de arena dorada con una vista maravillosa de las islas vecinas — un buen lugar para el atardecer"}},
+  {cat:"beach",icon:"sunset",name:"Long Beach",tags:["top","sunset"],url:"https://maps.app.goo.gl/uAjrvFbJktkTx7ME6",d:{en:"The best place on the island to watch the sunset. Ranked #9 in The World's 50 Best Beaches 2026 for its white sand and crystal-clear turquoise water",ru:"Лучшее место на острове, чтобы встретить закат. 9-е место в рейтинге The World's 50 Best Beaches 2026 — за белый песок и кристально чистую бирюзовую воду",zh:"岛上观赏日落的最佳地点。凭借洁白的沙滩和清澈的碧绿海水，在 2026「全球 50 佳海滩」中排名第 9",fr:"Le meilleur endroit de l'île pour admirer le coucher du soleil. 9e du classement The World's 50 Best Beaches 2026 pour son sable blanc et son eau turquoise cristalline",it:"Il posto migliore dell'isola per guardare il tramonto. 9º posto nella classifica The World's 50 Best Beaches 2026 per la sabbia bianca e l'acqua turchese cristallina",es:"El mejor lugar de la isla para ver el atardecer. Puesto n.º 9 en The World's 50 Best Beaches 2026 por su arena blanca y su agua turquesa cristalina"}},
+  {cat:"beach",icon:"temple",name:"Pagoda Beach",url:"https://maps.app.goo.gl/JZ7gLvLj8LDJhoEi6?g_st=ac"},
+  {cat:"village",icon:"temple",name:"Preak Svay Village Big Pagoda",url:"https://maps.app.goo.gl/g9P7fqZB1C7imbut8"},
+  {cat:"village",icon:"drop",name:"Preak Svay Waterfall",url:"https://maps.app.goo.gl/wBbUAbkPUwiUxRWR7",d:{en:"A scenic jungle trek of about 40 minutes",ru:"Живописная прогулка через джунгли — около 40 минут",zh:"风景优美的丛林徒步，约 40 分钟",fr:"Une belle randonnée dans la jungle d'environ 40 minutes",it:"Un suggestivo trekking nella giungla di circa 40 minuti",es:"Una ruta pintoresca por la selva de unos 40 minutos"}},
+  {cat:"village",icon:"kayak",name:{en:"Preak Svay River kayaking",ru:"Каяки на реке Preak Svay",zh:"Preak Svay 河皮划艇",fr:"Kayak sur la rivière Preak Svay",it:"Kayak sul fiume Preak Svay",es:"Kayak en el río Preak Svay"},url:"https://maps.app.goo.gl/EfbrDWVJXVVQ6msD8",d:{en:"You can rent kayaks at this restaurant",ru:"Каяки можно взять напрокат в этом ресторане",zh:"可在这家餐厅租借皮划艇",fr:"Vous pouvez louer des kayaks dans ce restaurant",it:"In questo ristorante si possono noleggiare i kayak",es:"En este restaurante se pueden alquilar kayaks"}},
+  {cat:"village",icon:"drop",name:{en:"Sok San Village + waterfall",ru:"Деревня Sok San и водопад",zh:"Sok San 村和瀑布",fr:"Village de Sok San et cascade",it:"Villaggio di Sok San e cascata",es:"Pueblo de Sok San y cascada"},url:"https://maps.app.goo.gl/yRtGTegk3rgQ3CBR8"},
+  {cat:"village",icon:"home",name:{en:"Koh Touch Village",ru:"Деревня Koh Touch",zh:"Koh Touch 村",fr:"Village de Koh Touch",it:"Villaggio di Koh Touch",es:"Pueblo de Koh Touch"},url:"https://maps.app.goo.gl/tvAKjJyE6eyqsryw6",d:{en:"The island's main village, with many cafés and small shops",ru:"Главная деревня острова: много кафе и небольших магазинчиков",zh:"岛上的主要村庄，有许多咖啡馆和小商店",fr:"Le village principal de l'île, avec de nombreux cafés et petites boutiques",it:"Il villaggio principale dell'isola, con tanti caffè e piccoli negozi",es:"El pueblo principal de la isla, con muchas cafeterías y pequeñas tiendas"}},
+  {cat:"food",icon:"star",name:"Shanti Cafe",where:"Long Set Beach",tags:["top"],url:"https://maps.app.goo.gl/yBTcvA92TeSM8ioL9",d:{en:"Western cuisine — breakfast, lunch and dinner",ru:"Западная кухня — завтраки, обеды и ужины",zh:"西式料理，供应早餐、午餐和晚餐",fr:"Cuisine occidentale — petit-déjeuner, déjeuner et dîner",it:"Cucina occidentale — colazione, pranzo e cena",es:"Cocina occidental — desayuno, almuerzo y cena"}},
+  {cat:"food",icon:"food",name:"Lunara Restaurant",where:"Long Set Beach",url:"https://maps.app.goo.gl/wEzg1CxrYGfADNH18",d:{en:"European cuisine and Russian-style barbecue in a relaxed atmosphere",ru:"Европейская кухня и шашлык в спокойной, расслабленной атмосфере",zh:"在轻松惬意的氛围中享用欧式料理和俄式烧烤",fr:"Cuisine européenne et barbecue à la russe dans une ambiance détendue",it:"Cucina europea e barbecue alla russa in un'atmosfera rilassata",es:"Cocina europea y barbacoa al estilo ruso en un ambiente relajado"}},
+  {cat:"food",icon:"wine",name:"Wine, Cheese & Cigars Bar",url:"https://maps.app.goo.gl/w2Jqjf8gKrrCpHEH9",d:{en:"An excellent selection of wine, cheese and cigars — the perfect place for a date or a romantic evening",ru:"Отличный выбор вин, сыров и сигар — идеальное место для свидания и романтического вечера",zh:"精选葡萄酒、奶酪和雪茄，是约会和浪漫夜晚的理想之选",fr:"Un excellent choix de vins, fromages et cigares — l'endroit idéal pour un rendez-vous ou une soirée romantique",it:"Un'ottima selezione di vini, formaggi e sigari — il posto perfetto per un appuntamento o una serata romantica",es:"Una excelente selección de vinos, quesos y puros — el lugar perfecto para una cita o una velada romántica"}},
+];
+const CAT_COLOR = {beach:"#1C8F8A",village:"#4E7D3A",food:"#C2582F"};
+
+const $ = s => document.querySelector(s);
+let lang = (() => { try{const s=localStorage.getItem("alicia-lang"); if(s&&LANGS.some(l=>l[0]===s)) return s;}catch(e){}
+  const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language||"en"]);
+  for (const p of prefs){ const n=String(p).slice(0,2).toLowerCase(); if(["ru","uk","be","kk"].includes(n)) return "ru"; if(LANGS.some(l=>l[0]===n)) return n; }
+  return "en"; })();
+let tab = location.hash==="#island" ? "island" : "resort";
+let filter = "all";
+const L = x => x==null ? "" : typeof x==="string" ? x : (x[lang] ?? x.en);
+const T = k => L(UI[k]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ic = (n, cls="i") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const tile = (n, c) => `<span class="tile" style="--c:${c}">${ic(n)}</span>`;
+
+const fmtH = h => { h=((h%24)+24)%24; if(lang==="en") return h===0?"12 AM":h<12?h+" AM":h===12?"12 PM":(h-12)+" PM"; return String(h).padStart(2,"0")+":00"; };
+const range = ([a,b]) => `${fmtH(a)}–${fmtH(b)}`;
+function nowMins(){ const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Phnom_Penh",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  return (+p.find(x=>x.type==="hour").value%24)*60 + +p.find(x=>x.type==="minute").value; }
+const isOpen = ([a,b]) => { const m=nowMins(); return a<b ? m>=a*60&&m<b*60 : m>=a*60||m<b*60; };
+const stInline = (h, idle) => { const o=isOpen(h); const txt = !o && idle ? L(idle) : T(o?"openUntil":"opensAt"); return `<em class="st ${o?"open":idle?"idle":"closed"}" data-hi="${h}"${idle?` data-idle="${esc(JSON.stringify(idle))}"`:""}>${txt.replace("{t}",fmtH(o?h[1]:h[0]))}</em>`; };
+const waLink = msg => `https://wa.me/${C.wa}?text=${encodeURIComponent(msg)}`;
+const askBtn = (label, msg) => `<a class="ask" href="${waLink(msg)}" target="_blank" rel="noopener">${ic("wa")}${esc(label)}${ic("go","i go")}</a>`;
+const hoursLi = h => `<li>${T("hours")}: ${range(h)}</li>`;
+
+function renderStatic(){
+  document.documentElement.lang = lang==="zh" ? "zh-CN" : lang;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = T(el.dataset.t));
+  const cur = LANGS.find(l=>l[0]===lang);
+  $("#langBtn").innerHTML = `${ic("globe")}<span>${cur[1]}</span>${ic("down","i car")}`;
+  $("#langBtn").setAttribute("aria-label", `Language: ${cur[2]}`);
+  $("#langMenu").innerHTML = LANGS.map(([k,c,n]) => `<button role="menuitemradio" aria-checked="${k===lang}" data-lang="${k}" lang="${k==="zh"?"zh-CN":k}"><span class="code">${c==="中文"?"ZH":c}</span>${n}${ic("check")}</button>`).join("");
+}
+function renderEssentials(){
+  $("#essentials").innerHTML = `
+    <details class="item"><summary class="row">${tile("bell","#1B2452")}
+      <div class="body"><b>${T("reception")}</b><span>${stInline([6,22])}</span></div>
+      <div class="trail">${ic("chev","i chev")}</div></summary>
+      <div class="more"><ul>${hoursLi([6,22])}<li>${esc(T("receptionSub"))}</li></ul>
+      ${askBtn(T("askReception"), L({en:"Hi! Could you please bring ",ru:"Здравствуйте! Можно, пожалуйста, ",zh:"您好！请帮我送来 ",fr:"Bonjour ! Pourriez-vous nous apporter ",it:"Buongiorno! Potreste portarci ",es:"¡Hola! ¿Podrían traernos "}))}
+      <div class="note">${esc(L(NOTE)).replace("{call}",`<a href="https://wa.me/${C.wa}" target="_blank" rel="noopener">${esc(L(CALLW))}</a>`)}</div></div></details>
+    <div class="row">${tile("door","#B07A12")}
+      <div class="body"><b>${T("checkout")}</b><span>${T("checkoutSub")}</span></div>
+      <div class="trail"><span class="big">${lang==="en"?"11 AM":"11:00"}</span></div></div>
+    <div class="row">${tile("wifi","#2F7CC9")}
+      <div class="body"><b>${T("wifi")}</b><span>${T("net")}: ${esc(C.wifiName).replace(/ /g," ")}<i class="sub2">${T("pass")}: <strong class="pw" id="pw">${esc(C.wifiPass)}</strong></i></span></div>
+      <div class="trail"><button class="copy" data-copy="${esc(C.wifiPass)}" aria-label="${T("copy")} ${T("pass").toLowerCase()}">${ic("copy")}<span>${T("copy")}</span></button></div></div>`;
+}
+function renderServices(){
+  $("#services").innerHTML = SERVICES.map(s => {
+    const trail = "";
+    const parts = [s.free && T("free"), s.price && L(s.price)].filter(Boolean).map(esc);
+    const place = t => esc(t).replace(/(Long Set Beach|Flipper Bar|Honda Airblade)/g, m => m.replace(/ /g," "));
+    const sub = [s.hours && stInline(s.hours, s.idle), ...parts].filter(Boolean).join(" · ") + (s.route ? `<i class="route" aria-label="${esc(L(s.route.from))} ${s.route.both?"⇄":"→"} ${esc(L(s.route.to))}"><b>${place(L(s.route.from))}</b>${ic(s.route.both?"both":"to","i")}<b>${esc(L(s.route.to))}</b></i>` : `<i class="sub2">${place(L(s.sub))}</i>`);
+    const map = s.map ? `<a class="maplink" href="${s.map.url}" target="_blank" rel="noopener">${ic("pin")}${esc(L(s.map.name))}${ic("go","i go")}</a>` : "";
+    return `<details class="item"><summary class="row">${tile(s.icon,s.c)}
+      <div class="body"><b>${esc(L(s.title))}</b><span>${sub}</span></div>
+      <div class="trail">${trail}${ic("chev","i chev")}</div></summary>
+      <div class="more"><ul>${s.hours?hoursLi(s.hours):""}${L(s.pts).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${s.ask?askBtn(L(s.ask.label),L(s.ask.msg)):""}${map}</div></details>`;
+  }).join("");
+}
+function renderCoconut(){
+  $("#coconutCap").innerHTML = `<span class="tag" style="background:var(--group)">${ic("walk")}${T("walk")}</span><span class="tag" style="background:var(--group)">${ic("sunrise")}${T("sunrise")}</span>`;
+  $("#coconut").innerHTML = COCONUT.map(p => `<a class="row" href="${p.url}" target="_blank" rel="noopener">${tile(p.icon,p.c)}
+    <div class="body"><b>${esc(L(p.name))}</b><span>${esc(L(p.sub))}</span></div><div class="trail">${ic("chev","i chev")}</div></a>`).join("");
+}
+function renderChips(){
+  $("#chips").innerHTML = ["all","beach","village","food"].map(k => `<button class="chip" aria-pressed="${k===filter}" data-filter="${k}">${T(k)}</button>`).join("");
+}
+function renderPlaces(){
+  const cats = filter==="all" ? ["beach","village","food"] : [filter];
+  $("#places").innerHTML = cats.map(cat => `
+    ${filter==="all" ? `<h2>${T(cat)}</h2>` : `<div style="height:14px"></div>`}
+    <div class="list">${PLACES.filter(p=>p.cat===cat).map(p => {
+      const tags = (p.where ? `<span class="tag">${ic("pin")}${esc(L(p.where))}</span>` : "") + (p.tags||[]).filter(t=>t!=="top").map(t => `<span class="tag">${ic(t)}${T(t)}</span>`).join("");
+      return `<a class="row" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(L(p.name))}, ${T("map")}">${tile(p.icon,CAT_COLOR[cat])}
+        <div class="body"><b>${esc(L(p.name))}</b>${p.d?`<span>${esc(L(p.d))}</span>`:""}${tags?`<div class="tags">${tags}</div>`:""}</div>
+        <div class="trail">${ic("pin","i pin")}</div></a>`;
+    }).join("")}</div>`).join("");
+}
+function renderBar(){
+  $("#bar").innerHTML = `<a class="wa" href="https://wa.me/${C.wa}" target="_blank" rel="noopener">${ic("wa")}${T("wa")}</a>`;
+}
+function renderAll(){
+  const open = [...document.querySelectorAll("details.item")].map((d,i)=>d.open?i:-1).filter(i=>i>=0);
+  renderStatic(); renderEssentials(); renderServices(); renderCoconut(); renderChips(); renderPlaces(); renderBar();
+  document.querySelectorAll("details.item").forEach((d,i)=>{ if(open.includes(i)) d.open=true; });
+}
+function setTab(t, scroll){
+  tab = t; $("#seg").dataset.active = t;
+  document.querySelectorAll("[data-tab]").forEach(b => { b.setAttribute("aria-selected", b.dataset.tab===t); b.tabIndex = b.dataset.tab===t ? 0 : -1; });
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id==="p-"+t));
+  try { history.replaceState(null,"", t==="island" ? "#island" : location.pathname+location.search); } catch(_) {}
+  if (scroll){ const top=$(".sheet").offsetTop; if (scrollY>top) scrollTo({top,behavior:"instant"}); }
+}
+async function copy(btn){
+  const t = btn.dataset.copy; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; }
+  catch(_) { const a=document.createElement("textarea"); a.value=t; a.setAttribute("readonly",""); a.style.cssText="position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try{ ok=document.execCommand("copy"); }catch(e){} a.remove(); }
+  const label = btn.querySelector("span"), use = btn.querySelector("use");
+  if (ok) { btn.classList.add("done"); label.textContent=T("copied"); use.setAttribute("href","#i-check"); }
+  else { const pw=$("#pw"); if(pw){ const r=document.createRange(); r.selectNodeContents(pw); const s=getSelection(); s.removeAllRanges(); s.addRange(r); } label.textContent=T("copyFail"); btn.classList.add("fail"); }
+  clearTimeout(btn._t); btn._t=setTimeout(()=>{ btn.classList.remove("done","fail"); label.textContent=T("copy"); use.setAttribute("href","#i-copy"); }, ok?1600:3200);
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("#langBtn")) { toggleLang(); return; }
+  const l=e.target.closest("[data-lang]"); if(l){ lang=l.dataset.lang; try{localStorage.setItem("alicia-lang",lang)}catch(_){} toggleLang(false); renderAll(); $("#langBtn").focus(); return; }
+  if (!e.target.closest("#langMenu")) toggleLang(false);
+  const t=e.target.closest("[data-tab]"); if(t){ if(t.dataset.tab!==tab) setTab(t.dataset.tab,true); return; }
+  const f=e.target.closest("[data-filter]"); if(f){ filter=f.dataset.filter; renderChips(); renderPlaces(); return; }
+  const c=e.target.closest("[data-copy]"); if(c){ e.preventDefault(); copy(c); }
+});
+function toggleLang(force){
+  const m=$("#langMenu"), b=$("#langBtn"); const open = force ?? !m.classList.contains("open");
+  m.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
+  if (open) (m.querySelector('[aria-checked="true"]')||m.querySelector("button")).focus();
+}
+document.addEventListener("keydown", e => {
+  const m=$("#langMenu"); if(!m.classList.contains("open")) return;
+  if (e.key==="Escape"){ toggleLang(false); $("#langBtn").focus(); return; }
+  if (e.key==="ArrowDown"||e.key==="ArrowUp"){ const items=[...m.querySelectorAll("button")]; const i=items.indexOf(document.activeElement); items[(i+(e.key==="ArrowDown"?1:items.length-1))%items.length].focus(); e.preventDefault(); }
+});
+$("#seg").addEventListener("keydown", e => {
+  if (e.key!=="ArrowLeft" && e.key!=="ArrowRight") return;
+  const next = tab==="resort" ? "island" : "resort"; setTab(next,false); $("#tab-"+next).focus(); e.preventDefault();
+});
+document.documentElement.classList.add("boot");
+renderAll(); setTab(tab,false);
+setTimeout(() => document.documentElement.classList.remove("boot"), 1000);
+setInterval(() => {
+  document.querySelectorAll("[data-hi]").forEach(el => { el.outerHTML = stInline(el.dataset.hi.split(",").map(Number), el.dataset.idle && JSON.parse(el.dataset.idle)); });
+}, 30000);
+</script>
+</body>
+</html>
