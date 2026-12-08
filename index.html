@@ -555,6 +555,7 @@ addEventListener("scroll", () => {
   const atEdge = d => (tab === "resort" && d > 0) || (tab === "island" && d < 0);
   sheet.addEventListener("touchstart", e => {
     x0 = null;
+    document.querySelectorAll(".panel").forEach(p => { p.style.translate = ""; p.style.transition = ""; });
     if (e.touches.length > 1 || e.target.closest(".chips,.lang,.seg,input,textarea")) return;
     const p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; t0 = performance.now(); dx = 0; axis = null; panel = $(".panel.on");
   }, { passive: true });
@@ -568,9 +569,8 @@ addEventListener("scroll", () => {
     }
     if (axis !== "x") return;
     dx = ddx;
-    const v = atEdge(dx) ? dx / 4 : dx * .5;
+    const v = Math.sign(dx) * Math.min(Math.abs(dx) * (atEdge(dx) ? .12 : .22), atEdge(dx) ? 14 : 28);
     panel.style.translate = v + "px 0";
-    panel.style.opacity = 1 - Math.min(Math.abs(v) / 500, .3);
   }, { passive: true });
   const end = () => {
     if (x0 == null || axis !== "x") { x0 = null; return; }
@@ -578,7 +578,7 @@ addEventListener("scroll", () => {
     const go = (Math.abs(dx) > 70 || (vel > .45 && Math.abs(dx) > 24)) && !atEdge(dx);
     x0 = null;
     if (go) { panel.style.transition = ""; reset(); setTab(tab === "resort" ? "island" : "resort", true); return; }
-    panel.style.transition = "translate .3s var(--ease),opacity .3s var(--ease)";
+    panel.style.transition = "translate .3s var(--ease)";
     reset();
     setTimeout(() => { if (panel) panel.style.transition = ""; }, 320);
   };
