@@ -67,7 +67,7 @@ svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 .hero-title p{font-size:16px;opacity:.92;margin-top:4px}
 
 /* ---------- Sheet ---------- */
-.sheet{position:relative;z-index:3;overflow-x:clip;margin-top:-24px;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 0 calc(110px + env(safe-area-inset-bottom))}
+.sheet{position:relative;z-index:3;overflow-x:clip;margin-top:-24px;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 0 calc(88px + env(safe-area-inset-bottom))}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .seg-bar{position:sticky;top:0;z-index:10;background:var(--bg);border-radius:24px 24px 0 0;padding:12px 0 10px;padding-top:calc(12px + env(safe-area-inset-top))}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#EEEEF3;border-radius:12px;padding:3px}
@@ -153,12 +153,13 @@ footer .credit{display:block;margin-top:14px;font-size:12px;color:var(--ink-2)}
 footer .credit a{text-decoration:underline;text-underline-offset:2px}
 
 /* Contact bar */
-.bar{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);box-shadow:0 -1px 0 var(--sep)}
-.bar .wrap{display:flex;gap:10px;padding:0;max-width:688px}
-.bar a{height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;font-size:17px;transition:transform .16s var(--ease),background-color .2s}
-.bar a:active{transform:scale(.97)}
-.bar .wa{flex:1;background:var(--wa);color:#fff}
-.bar .call{width:52px;background:var(--group);color:var(--ink)}
+.bar{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+.bar .wrap{display:block;padding:0;max-width:none}
+.bar a.wa{display:flex;align-items:center;height:52px;padding:0 14px;border-radius:999px;background:var(--wa);color:#fff;font-weight:600;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,.18),0 2px 5px rgba(0,0,0,.12);transition:transform .16s var(--ease),background-color .2s}
+.bar a.wa:active{transform:scale(.95)}
+.bar a.wa svg.i{width:24px;height:24px}
+.bar .lbl{display:block;overflow:hidden;white-space:nowrap;max-width:120px;padding-left:8px;padding-right:4px;transition:max-width .3s var(--ease),opacity .2s ease,padding .3s var(--ease)}
+.bar.mini .lbl{max-width:0;opacity:0;padding-left:0;padding-right:0}
 @media (hover:hover) and (pointer:fine){.bar .wa:hover{background:#19994B}}
 
 @media (min-width:760px){
@@ -176,7 +177,7 @@ footer .credit a{text-decoration:underline;text-underline-offset:2px}
 .sheet{animation:sheetIn .8s var(--ease) .1s both}
 @keyframes sheetIn{from{translate:0 56px}}
 .bar{animation:barIn .6s var(--ease) .55s both}
-@keyframes barIn{from{transform:translateY(100%)}}
+@keyframes barIn{from{transform:translateY(calc(100% + 24px))}}
 .lang{animation:fadeIn .6s ease .4s both}
 @keyframes fadeIn{from{opacity:0}}
 
@@ -475,7 +476,7 @@ function renderPlaces(){
     }).join("")}</div>`).join("");
 }
 function renderBar(){
-  $("#bar").innerHTML = `<a class="wa" href="https://wa.me/${C.wa}" target="_blank" rel="noopener">${ic("wa")}${T("wa")}</a>`;
+  $("#bar").innerHTML = `<a class="wa" href="https://wa.me/${C.wa}" target="_blank" rel="noopener" aria-label="${T("wa")}">${ic("wa")}<span class="lbl" aria-hidden="true">WhatsApp</span></a>`;
 }
 function renderAll(){
   const open = [...document.querySelectorAll("details.item")].map((d,i)=>d.open?i:-1).filter(i=>i>=0);
@@ -520,6 +521,14 @@ $("#seg").addEventListener("keydown", e => {
   if (e.key!=="ArrowLeft" && e.key!=="ArrowRight") return;
   const next = tab==="resort" ? "island" : "resort"; setTab(next,false); $("#tab-"+next).focus(); e.preventDefault();
 });
+// WhatsApp pill: shrink to an icon while reading down, expand on the way back up
+let lastY = scrollY;
+addEventListener("scroll", () => {
+  const y = scrollY, bar = $(".bar");
+  if (Math.abs(y - lastY) < 8) return;
+  bar.classList.toggle("mini", y > lastY && y > 240);
+  lastY = y;
+}, { passive: true });
 document.documentElement.classList.add("boot");
 renderAll(); setTab(tab,false);
 setTimeout(() => document.documentElement.classList.remove("boot"), 1000);
