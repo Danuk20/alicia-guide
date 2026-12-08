@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero-long-beach.jpg">
+<link rel="preload" as="image" href="assets/hero-long-beach-1000.jpg" imagesrcset="assets/hero-long-beach-1000.jpg 1000w, assets/hero-long-beach.jpg 1920w" imagesizes="100vw" fetchpriority="high">
 <style>
 :root{
   --bg:#FFFFFF;
@@ -40,11 +40,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;height:clamp(300px,46svh,520px);background:#2A7F86}
+.hero{position:relative;height:clamp(300px,46svh,520px);background:#6E8AA3}
 .hero-media{position:absolute;inset:0;overflow:hidden}
 .hero img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.06);animation:settle 1.6s var(--ease) forwards}
 @keyframes settle{to{transform:none}}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,.28) 0%,rgba(10,18,40,0) 30%,rgba(10,18,40,0) 45%,rgba(10,18,40,.62) 100%)}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,.12) 0%,rgba(10,18,40,0) 22%,rgba(10,18,40,0) 45%,rgba(10,18,40,.62) 100%)}
 .hero-top{position:absolute;z-index:30;top:calc(12px + env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:flex-end}
 .lang{position:relative}
 .lang-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 10px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:15px;font-weight:500;color:var(--ink);transition:transform .16s var(--ease)}
@@ -69,8 +69,8 @@ svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 /* ---------- Sheet ---------- */
 .sheet{position:relative;z-index:3;overflow-x:clip;margin-top:-24px;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 0 calc(88px + env(safe-area-inset-bottom))}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.seg-bar{position:sticky;top:0;z-index:10;background:var(--bg);border-radius:24px 24px 0 0;padding:12px 0 10px;padding-top:calc(12px + env(safe-area-inset-top))}
-.seg-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,1) 0%,rgba(255,255,255,0.987) 8.1%,rgba(255,255,255,0.951) 15.5%,rgba(255,255,255,0.896) 22.5%,rgba(255,255,255,0.825) 29%,rgba(255,255,255,0.741) 35.3%,rgba(255,255,255,0.648) 41.2%,rgba(255,255,255,0.55) 47.1%,rgba(255,255,255,0.45) 52.9%,rgba(255,255,255,0.352) 58.8%,rgba(255,255,255,0.259) 64.7%,rgba(255,255,255,0.175) 71%,rgba(255,255,255,0.104) 77.5%,rgba(255,255,255,0.049) 84.5%,rgba(255,255,255,0.013) 91.9%,rgba(255,255,255,0) 100%);opacity:0;transition:opacity .2s}
+.seg-bar{position:sticky;top:0;z-index:10;background:var(--bg);border-radius:24px 24px 0 0;padding:12px 0 4px;padding-top:calc(12px + env(safe-area-inset-top))}
+.seg-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,1) 0%,rgba(255,255,255,0.987) 8.1%,rgba(255,255,255,0.951) 15.5%,rgba(255,255,255,0.896) 22.5%,rgba(255,255,255,0.825) 29%,rgba(255,255,255,0.741) 35.3%,rgba(255,255,255,0.648) 41.2%,rgba(255,255,255,0.55) 47.1%,rgba(255,255,255,0.45) 52.9%,rgba(255,255,255,0.352) 58.8%,rgba(255,255,255,0.259) 64.7%,rgba(255,255,255,0.175) 71%,rgba(255,255,255,0.104) 77.5%,rgba(255,255,255,0.049) 84.5%,rgba(255,255,255,0.013) 91.9%,rgba(255,255,255,0) 100%);opacity:0;transition:opacity .2s}
 .seg-bar.stuck::after{opacity:1}
 .fade-b{position:fixed;z-index:15;left:0;right:0;bottom:0;height:calc(36px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(to top,rgba(255,255,255,1) 0%,rgba(255,255,255,0.987) 8.1%,rgba(255,255,255,0.951) 15.5%,rgba(255,255,255,0.896) 22.5%,rgba(255,255,255,0.825) 29%,rgba(255,255,255,0.741) 35.3%,rgba(255,255,255,0.648) 41.2%,rgba(255,255,255,0.55) 47.1%,rgba(255,255,255,0.45) 52.9%,rgba(255,255,255,0.352) 58.8%,rgba(255,255,255,0.259) 64.7%,rgba(255,255,255,0.175) 71%,rgba(255,255,255,0.104) 77.5%,rgba(255,255,255,0.049) 84.5%,rgba(255,255,255,0.013) 91.9%,rgba(255,255,255,0) 100%)}
 .sheet{touch-action:pan-y}
@@ -185,6 +185,8 @@ footer .credit a{text-decoration:underline;text-underline-offset:2px}
 .lang{animation:fadeIn .6s ease .4s both}
 @keyframes fadeIn{from{opacity:0}}
 
+html:not(.ready) .hero img.photo,html:not(.ready) .hero-title,html:not(.ready) .sheet,html:not(.ready) .bar,html:not(.ready) .lang{animation-play-state:paused}
+
 /* Tabs: content arrives from the side of its tab */
 #p-resort.on{animation:fromL .34s var(--ease)}
 #p-island.on{animation:fromR .34s var(--ease)}
@@ -229,6 +231,15 @@ footer .credit a{text-decoration:underline;text-underline-offset:2px}
   .hero img.photo{transform:none;translate:none}
 }
 </style>
+<script>
+(function(){var d=document.documentElement,done=false;function go(){if(done)return;done=true;d.classList.add("ready")}
+setTimeout(go,1200);
+document.addEventListener("DOMContentLoaded",function(){var im=document.querySelector(".hero img.photo");
+var a=im&&!im.complete?new Promise(function(r){im.addEventListener("load",r);im.addEventListener("error",r)}):Promise.resolve();
+var b=document.fonts?document.fonts.ready:Promise.resolve();
+Promise.all([a,b]).then(function(){requestAnimationFrame(go)})})})();
+</script>
+<noscript><style>html:not(.ready) *{animation-play-state:running!important}</style></noscript>
 </head>
 <body>
 
@@ -268,7 +279,7 @@ footer .credit a{text-decoration:underline;text-underline-offset:2px}
 </svg>
 
 <header class="hero">
-  <div class="hero-media"><img class="photo" src="assets/hero-long-beach.jpg" alt="Long Beach, Koh Rong" width="1920" height="1440"></div>
+  <div class="hero-media"><img class="photo" src="assets/hero-long-beach-1000.jpg" srcset="assets/hero-long-beach-1000.jpg 1000w, assets/hero-long-beach.jpg 1920w" sizes="100vw" alt="Long Beach, Koh Rong" width="1920" height="1440" fetchpriority="high" decoding="async"></div>
   <div class="hero-top"><div class="lang"><button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"></button><div class="lang-menu" id="langMenu" role="menu" aria-label="Language"></div></div></div>
   <div class="hero-title">
     <img src="assets/logo-240.png" alt="Alicia resort logo" width="64" height="64">
@@ -286,7 +297,7 @@ footer .credit a{text-decoration:underline;text-underline-offset:2px}
 
   <div class="wrap">
     <section class="panel on" id="p-resort" role="tabpanel" aria-labelledby="tab-resort">
-      <div class="list" id="essentials" style="margin-top:8px"></div>
+      <div class="list" id="essentials" style="margin-top:14px"></div>
       <h2 data-t="services"></h2>
       <div class="list" id="services"></div>
       <h2>Coconut Beach<small data-t="coconutSub"></small></h2>
@@ -295,7 +306,7 @@ footer .credit a{text-decoration:underline;text-underline-offset:2px}
     </section>
 
     <section class="panel" id="p-island" role="tabpanel" aria-labelledby="tab-island">
-      <h2 data-t="islandTitle" style="margin-top:14px"></h2>
+      <h2 data-t="islandTitle" style="margin-top:20px"></h2>
       <div class="chips" id="chips" role="group"></div>
       <div id="places"></div>
     </section>
