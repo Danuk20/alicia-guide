@@ -118,6 +118,34 @@ a.row:active,summary.row:active{background:var(--press)}
 @media (max-width:420px){.copy:not(.done):not(.fail) span{display:none}.copy:not(.done):not(.fail){width:40px;padding:0;justify-content:center}}
 .copy.done{background:var(--green);color:#fff;box-shadow:none}
 
+/* Wi-Fi card: the one navy + gold moment, taken from the printed room card */
+.wifi{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 12px;margin-top:12px;padding:18px 18px 18px 20px;border-radius:var(--r);background:var(--ink);color:#fff;overflow:hidden}
+.wifi .lbl{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:rgba(255,255,255,.78)}
+.wifi .lbl svg.i{width:20px;height:20px;color:var(--gold)}
+.wifi .lbl span{margin-left:auto;font-weight:400}
+.wifi .pwl{display:block;margin-top:12px;font-size:13px;color:rgba(255,255,255,.66)}
+.wifi .pw{color:#fff;display:block;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:2px}
+.wifi .copy{height:44px;padding:0 16px;background:#fff;box-shadow:none}
+.wifi .copy span{display:inline!important}
+.wifi .copy:not(.done):not(.fail){width:auto!important;padding:0 16px!important}
+.wifi .copy.done{background:var(--gold);color:#3D2A00}
+.wifi::after{content:"";position:absolute;right:-60px;top:-70px;width:180px;height:180px;border-radius:50%;box-shadow:0 0 0 1px rgba(226,169,59,.28),0 0 0 22px rgba(255,255,255,0),0 0 0 23px rgba(226,169,59,.18),0 0 0 46px rgba(255,255,255,0),0 0 0 47px rgba(226,169,59,.1);pointer-events:none}
+
+/* Island reel: real photos of the places, swipe sideways */
+.reel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:6px -16px 14px;padding:4px 16px 6px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+.reel::-webkit-scrollbar{display:none}
+.card{position:relative;flex:none;width:min(62vw,250px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;scroll-snap-align:start;background:#6E8AA3;color:#fff;box-shadow:0 6px 18px rgba(10,18,40,.14),0 1px 3px rgba(10,18,40,.08);transition:transform .2s var(--ease)}
+.card:active{transform:scale(.97)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+@media (hover:hover) and (pointer:fine){.card:hover img{transform:scale(1.04)}}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,0) 38%,rgba(10,18,40,.12) 50%,rgba(10,18,40,.42) 68%,rgba(10,18,40,.8) 100%)}
+.card div{position:absolute;z-index:1;left:14px;right:14px;bottom:13px}
+.card b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.card span{display:flex;align-items:center;gap:5px;margin-top:4px;white-space:nowrap;overflow:hidden;font-size:14px;color:rgba(255,255,255,.88)}
+.card span svg.i{width:15px;height:15px}
+.thumb{width:44px;height:44px;margin:-5px;flex:none;border-radius:11px;object-fit:cover;background:var(--press)}
+@media (min-width:768px){.reel{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 16px;padding:4px 0 6px;overflow:visible}.card{width:auto}.card b{font-size:17px}.card div{left:12px;right:10px}.card span{font-size:13px;gap:4px}}
+
 /* Expandable rows */
 details.item > summary{list-style:none;cursor:pointer}
 details.item > summary::-webkit-details-marker{display:none}
@@ -298,6 +326,7 @@ Promise.all([a,b]).then(function(){requestAnimationFrame(go)})})})();
   <div class="wrap">
     <section class="panel on" id="p-resort" role="tabpanel" aria-labelledby="tab-resort">
       <div class="list" id="essentials" style="margin-top:14px"></div>
+      <div id="wifiCard"></div>
       <h2 data-t="services"></h2>
       <div class="list" id="services"></div>
       <h2>Coconut Beach<small data-t="coconutSub"></small></h2>
@@ -307,11 +336,12 @@ Promise.all([a,b]).then(function(){requestAnimationFrame(go)})})})();
 
     <section class="panel" id="p-island" role="tabpanel" aria-labelledby="tab-island">
       <h2 data-t="islandTitle" style="margin-top:20px"></h2>
+      <div class="reel" id="reel"></div>
       <div class="chips" id="chips" role="group"></div>
       <div id="places"></div>
     </section>
 
-    <footer><img src="assets/logo-240.png" alt="" width="44" height="44"><b data-t="bye"></b><span data-t="byeSub"></span><small class="credit"><span data-t="photo"></span>: <a href="https://commons.wikimedia.org/wiki/File:Long-beach-kog-rong-cambodia.jpg" target="_blank" rel="noopener">Long Beach, Koh Rong</a> · TomFitzhenry · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></small></footer>
+    <footer><img src="assets/logo-240.png" alt="" width="44" height="44"><b data-t="bye"></b><span data-t="byeSub"></span><small class="credit"><span data-t="photo"></span> (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Long-beach-kog-rong-cambodia.jpg" target="_blank" rel="noopener">Long Beach</a> · TomFitzhenry · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Koh-rong-waterfront.jpg" target="_blank" rel="noopener">Koh Touch</a> · TomFitzhenry · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Koh_Rong_Cambodia.jpg" target="_blank" rel="noopener">Long Set Beach</a> · MoonsMoon · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Sok_San_Beach_bay_Koh_Rong.jpg" target="_blank" rel="noopener">Sok San</a> · Wikirictor · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a></small></footer>
   </div>
 </main>
 <div class="fade-b" aria-hidden="true"></div>
@@ -398,15 +428,15 @@ const COCONUT = [
 ];
 const PLACES = [
   {cat:"beach",icon:"sunrise",name:"Coconut Beach",tags:["sunrise"],url:"https://maps.app.goo.gl/FrVzbvXy2F1dPPK68",d:{en:"A quiet beach near the resort — the best spot to watch the sunrise",ru:"Тихий пляж рядом с отелем — лучшее место, чтобы встретить рассвет",zh:"酒店附近的安静海滩，看日出的最佳地点",fr:"Une plage paisible près de l'hôtel — le meilleur endroit pour admirer le lever du soleil",it:"Una spiaggia tranquilla vicino al resort — il posto migliore per guardare l'alba",es:"Una playa tranquila cerca del hotel — el mejor lugar para ver el amanecer"}},
-  {cat:"beach",icon:"beach",name:"Long Set Beach",url:"https://maps.app.goo.gl/uQsVhUHpKu7JDs9k9",d:{en:"Plenty of restaurants, shops and activities — and fire shows are held right on the beach",ru:"Много ресторанов, магазинов и развлечений, а прямо на пляже проходят огненные шоу",zh:"餐厅、商店和娱乐活动众多，海滩上还会举办火舞表演",fr:"De nombreux restaurants, boutiques et activités — et des spectacles de feu ont lieu sur la plage",it:"Tanti ristoranti, negozi e attività — e sulla spiaggia si tengono spettacoli con il fuoco",es:"Muchos restaurantes, tiendas y actividades — y en la misma playa hay espectáculos de fuego"}},
+  {cat:"beach",icon:"beach",name:"Long Set Beach",img:"assets/place-long-set.jpg",url:"https://maps.app.goo.gl/uQsVhUHpKu7JDs9k9",d:{en:"Plenty of restaurants, shops and activities — and fire shows are held right on the beach",ru:"Много ресторанов, магазинов и развлечений, а прямо на пляже проходят огненные шоу",zh:"餐厅、商店和娱乐活动众多，海滩上还会举办火舞表演",fr:"De nombreux restaurants, boutiques et activités — et des spectacles de feu ont lieu sur la plage",it:"Tanti ristoranti, negozi e attività — e sulla spiaggia si tengono spettacoli con il fuoco",es:"Muchos restaurantes, tiendas y actividades — y en la misma playa hay espectáculos de fuego"}},
   {cat:"beach",icon:"sunset",name:"Lonely Beach",tags:["sunset"],url:"https://maps.app.goo.gl/hyKjzt4NsnHKoBg97",d:{en:"A beautiful beach with golden sand and a wonderful view of the neighbouring islands — a lovely spot for sunset",ru:"Красивый пляж с жёлтым песком и чудесным видом на соседние острова — хорошее место, чтобы встретить закат",zh:"美丽的金色沙滩，可远眺邻近岛屿，也是欣赏日落的好地方",fr:"Une belle plage de sable doré avec une vue magnifique sur les îles voisines — un bel endroit pour le coucher du soleil",it:"Una bella spiaggia di sabbia dorata con una vista meravigliosa sulle isole vicine — un ottimo posto per il tramonto",es:"Una playa preciosa de arena dorada con una vista maravillosa de las islas vecinas — un buen lugar para el atardecer"}},
-  {cat:"beach",icon:"sunset",name:"Long Beach",tags:["top","sunset"],url:"https://maps.app.goo.gl/uAjrvFbJktkTx7ME6",d:{en:"The best place on the island to watch the sunset. Ranked #9 in The World's 50 Best Beaches 2026 for its white sand and crystal-clear turquoise water",ru:"Лучшее место на острове, чтобы встретить закат. 9-е место в рейтинге The World's 50 Best Beaches 2026 — за белый песок и кристально чистую бирюзовую воду",zh:"岛上观赏日落的最佳地点。凭借洁白的沙滩和清澈的碧绿海水，在 2026「全球 50 佳海滩」中排名第 9",fr:"Le meilleur endroit de l'île pour admirer le coucher du soleil. 9e du classement The World's 50 Best Beaches 2026 pour son sable blanc et son eau turquoise cristalline",it:"Il posto migliore dell'isola per guardare il tramonto. 9º posto nella classifica The World's 50 Best Beaches 2026 per la sabbia bianca e l'acqua turchese cristallina",es:"El mejor lugar de la isla para ver el atardecer. Puesto n.º 9 en The World's 50 Best Beaches 2026 por su arena blanca y su agua turquesa cristalina"}},
+  {cat:"beach",icon:"sunset",name:"Long Beach",img:"assets/place-long-beach.jpg",tags:["top","sunset"],url:"https://maps.app.goo.gl/uAjrvFbJktkTx7ME6",d:{en:"The best place on the island to watch the sunset. Ranked #9 in The World's 50 Best Beaches 2026 for its white sand and crystal-clear turquoise water",ru:"Лучшее место на острове, чтобы встретить закат. 9-е место в рейтинге The World's 50 Best Beaches 2026 — за белый песок и кристально чистую бирюзовую воду",zh:"岛上观赏日落的最佳地点。凭借洁白的沙滩和清澈的碧绿海水，在 2026「全球 50 佳海滩」中排名第 9",fr:"Le meilleur endroit de l'île pour admirer le coucher du soleil. 9e du classement The World's 50 Best Beaches 2026 pour son sable blanc et son eau turquoise cristalline",it:"Il posto migliore dell'isola per guardare il tramonto. 9º posto nella classifica The World's 50 Best Beaches 2026 per la sabbia bianca e l'acqua turchese cristallina",es:"El mejor lugar de la isla para ver el atardecer. Puesto n.º 9 en The World's 50 Best Beaches 2026 por su arena blanca y su agua turquesa cristalina"}},
   {cat:"beach",icon:"temple",name:"Pagoda Beach",url:"https://maps.app.goo.gl/JZ7gLvLj8LDJhoEi6?g_st=ac"},
   {cat:"village",icon:"temple",name:"Preak Svay Village Big Pagoda",url:"https://maps.app.goo.gl/g9P7fqZB1C7imbut8"},
   {cat:"village",icon:"drop",name:"Preak Svay Waterfall",url:"https://maps.app.goo.gl/wBbUAbkPUwiUxRWR7",d:{en:"A scenic jungle trek of about 40 minutes",ru:"Живописная прогулка через джунгли — около 40 минут",zh:"风景优美的丛林徒步，约 40 分钟",fr:"Une belle randonnée dans la jungle d'environ 40 minutes",it:"Un suggestivo trekking nella giungla di circa 40 minuti",es:"Una ruta pintoresca por la selva de unos 40 minutos"}},
   {cat:"village",icon:"kayak",name:{en:"Preak Svay River kayaking",ru:"Каяки на реке Preak Svay",zh:"Preak Svay 河皮划艇",fr:"Kayak sur la rivière Preak Svay",it:"Kayak sul fiume Preak Svay",es:"Kayak en el río Preak Svay"},url:"https://maps.app.goo.gl/EfbrDWVJXVVQ6msD8",d:{en:"You can rent kayaks at this restaurant",ru:"Каяки можно взять напрокат в этом ресторане",zh:"可在这家餐厅租借皮划艇",fr:"Vous pouvez louer des kayaks dans ce restaurant",it:"In questo ristorante si possono noleggiare i kayak",es:"En este restaurante se pueden alquilar kayaks"}},
-  {cat:"village",icon:"drop",name:{en:"Sok San Village + waterfall",ru:"Деревня Sok San и водопад",zh:"Sok San 村和瀑布",fr:"Village de Sok San et cascade",it:"Villaggio di Sok San e cascata",es:"Pueblo de Sok San y cascada"},url:"https://maps.app.goo.gl/yRtGTegk3rgQ3CBR8"},
-  {cat:"village",icon:"home",name:{en:"Koh Touch Village",ru:"Деревня Koh Touch",zh:"Koh Touch 村",fr:"Village de Koh Touch",it:"Villaggio di Koh Touch",es:"Pueblo de Koh Touch"},url:"https://maps.app.goo.gl/tvAKjJyE6eyqsryw6",d:{en:"The island's main village, with many cafés and small shops",ru:"Главная деревня острова: много кафе и небольших магазинчиков",zh:"岛上的主要村庄，有许多咖啡馆和小商店",fr:"Le village principal de l'île, avec de nombreux cafés et petites boutiques",it:"Il villaggio principale dell'isola, con tanti caffè e piccoli negozi",es:"El pueblo principal de la isla, con muchas cafeterías y pequeñas tiendas"}},
+  {cat:"village",icon:"drop",img:"assets/place-sok-san.jpg",name:{en:"Sok San Village + waterfall",ru:"Деревня Sok San и водопад",zh:"Sok San 村和瀑布",fr:"Village de Sok San et cascade",it:"Villaggio di Sok San e cascata",es:"Pueblo de Sok San y cascada"},url:"https://maps.app.goo.gl/yRtGTegk3rgQ3CBR8"},
+  {cat:"village",icon:"home",img:"assets/place-koh-touch.jpg",name:{en:"Koh Touch Village",ru:"Деревня Koh Touch",zh:"Koh Touch 村",fr:"Village de Koh Touch",it:"Villaggio di Koh Touch",es:"Pueblo de Koh Touch"},url:"https://maps.app.goo.gl/tvAKjJyE6eyqsryw6",d:{en:"The island's main village, with many cafés and small shops",ru:"Главная деревня острова: много кафе и небольших магазинчиков",zh:"岛上的主要村庄，有许多咖啡馆和小商店",fr:"Le village principal de l'île, avec de nombreux cafés et petites boutiques",it:"Il villaggio principale dell'isola, con tanti caffè e piccoli negozi",es:"El pueblo principal de la isla, con muchas cafeterías y pequeñas tiendas"}},
   {cat:"food",icon:"star",name:"Shanti Cafe",where:"Long Set Beach",tags:["top"],url:"https://maps.app.goo.gl/yBTcvA92TeSM8ioL9",d:{en:"Western cuisine — breakfast, lunch and dinner",ru:"Западная кухня — завтраки, обеды и ужины",zh:"西式料理，供应早餐、午餐和晚餐",fr:"Cuisine occidentale — petit-déjeuner, déjeuner et dîner",it:"Cucina occidentale — colazione, pranzo e cena",es:"Cocina occidental — desayuno, almuerzo y cena"}},
   {cat:"food",icon:"food",name:"Lunara Restaurant",where:"Long Set Beach",url:"https://maps.app.goo.gl/wEzg1CxrYGfADNH18",d:{en:"European cuisine and Russian-style barbecue in a relaxed atmosphere",ru:"Европейская кухня и шашлык в спокойной, расслабленной атмосфере",zh:"在轻松惬意的氛围中享用欧式料理和俄式烧烤",fr:"Cuisine européenne et barbecue à la russe dans une ambiance détendue",it:"Cucina europea e barbecue alla russa in un'atmosfera rilassata",es:"Cocina europea y barbacoa al estilo ruso en un ambiente relajado"}},
   {cat:"food",icon:"wine",name:"Wine, Cheese & Cigars Bar",url:"https://maps.app.goo.gl/w2Jqjf8gKrrCpHEH9",d:{en:"An excellent selection of wine, cheese and cigars — the perfect place for a date or a romantic evening",ru:"Отличный выбор вин, сыров и сигар — идеальное место для свидания и романтического вечера",zh:"精选葡萄酒、奶酪和雪茄，是约会和浪漫夜晚的理想之选",fr:"Un excellent choix de vins, fromages et cigares — l'endroit idéal pour un rendez-vous ou une soirée romantique",it:"Un'ottima selezione di vini, formaggi e sigari — il posto perfetto per un appuntamento o una serata romantica",es:"Una excelente selección de vinos, quesos y puros — el lugar perfecto para una cita o una velada romántica"}},
@@ -454,10 +484,11 @@ function renderEssentials(){
       <div class="note">${esc(L(NOTE)).replace("{call}",`<a href="https://wa.me/${C.wa}" target="_blank" rel="noopener">${esc(L(CALLW))}</a>`)}</div></div></details>
     <div class="row">${tile("door","#B07A12")}
       <div class="body"><b>${T("checkout")}</b><span>${T("checkoutSub")}</span></div>
-      <div class="trail"><span class="big">${lang==="en"?"11 AM":"11:00"}</span></div></div>
-    <div class="row">${tile("wifi","#2F7CC9")}
-      <div class="body"><b>${T("wifi")}</b><span>${T("net")}: ${esc(C.wifiName).replace(/ /g," ")}<i class="sub2">${T("pass")}: <strong class="pw" id="pw">${esc(C.wifiPass)}</strong></i></span></div>
-      <div class="trail"><button class="copy" data-copy="${esc(C.wifiPass)}" aria-label="${T("copy")} ${T("pass").toLowerCase()}">${ic("copy")}<span>${T("copy")}</span></button></div></div>`;
+      <div class="trail"><span class="big">${lang==="en"?"11 AM":"11:00"}</span></div></div>`;
+  $("#wifiCard").innerHTML = `<div class="wifi">
+      <div class="lbl">${ic("wifi")}${T("wifi")}<span>${T("net")}: ${esc(C.wifiName)}</span></div>
+      <div><small class="pwl">${T("pass")}</small><strong class="pw" id="pw">${esc(C.wifiPass)}</strong></div>
+      <button class="copy" data-copy="${esc(C.wifiPass)}" aria-label="${T("copy")} ${T("pass").toLowerCase()}">${ic("copy")}<span>${T("copy")}</span></button></div>`;
 }
 function renderServices(){
   $("#services").innerHTML = SERVICES.map(s => {
@@ -480,13 +511,17 @@ function renderCoconut(){
 function renderChips(){
   $("#chips").innerHTML = ["all","beach","village","food"].map(k => `<button class="chip" aria-pressed="${k===filter}" data-filter="${k}">${T(k)}</button>`).join("");
 }
+function renderReel(){
+  $("#reel").innerHTML = PLACES.filter(p => p.img).map(p => `<a class="card" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(L(p.name))}, ${T("map")}">
+    <img src="${p.img}" alt="" width="640" height="800" loading="lazy" decoding="async"><div><b>${esc(L(p.name))}</b><span>${ic("pin")}${T("map")}</span></div></a>`).join("");
+}
 function renderPlaces(){
   const cats = filter==="all" ? ["beach","village","food"] : [filter];
   $("#places").innerHTML = cats.map(cat => `
     ${filter==="all" ? `<h2>${T(cat)}</h2>` : `<div style="height:14px"></div>`}
     <div class="list">${PLACES.filter(p=>p.cat===cat).map(p => {
       const tags = (p.where ? `<span class="tag">${ic("pin")}${esc(L(p.where))}</span>` : "") + (p.tags||[]).filter(t=>t!=="top").map(t => `<span class="tag">${ic(t)}${T(t)}</span>`).join("");
-      return `<a class="row" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(L(p.name))}, ${T("map")}">${tile(p.icon,CAT_COLOR[cat])}
+      return `<a class="row" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(L(p.name))}, ${T("map")}">${p.img ? `<img class="thumb" src="${p.img}" alt="" width="44" height="44" loading="lazy" decoding="async">` : tile(p.icon,CAT_COLOR[cat])}
         <div class="body"><b>${esc(L(p.name))}</b>${p.d?`<span>${esc(L(p.d))}</span>`:""}${tags?`<div class="tags">${tags}</div>`:""}</div>
         <div class="trail">${ic("pin","i pin")}</div></a>`;
     }).join("")}</div>`).join("");
@@ -496,7 +531,7 @@ function renderBar(){
 }
 function renderAll(){
   const open = [...document.querySelectorAll("details.item")].map((d,i)=>d.open?i:-1).filter(i=>i>=0);
-  renderStatic(); renderEssentials(); renderServices(); renderCoconut(); renderChips(); renderPlaces(); renderBar();
+  renderStatic(); renderEssentials(); renderServices(); renderCoconut(); renderChips(); renderReel(); renderPlaces(); renderBar();
   document.querySelectorAll("details.item").forEach((d,i)=>{ if(open.includes(i)) d.open=true; });
 }
 function setTab(t, scroll){
@@ -556,7 +591,7 @@ addEventListener("scroll", () => {
   sheet.addEventListener("touchstart", e => {
     x0 = null;
     document.querySelectorAll(".panel").forEach(p => { p.style.translate = ""; p.style.transition = ""; });
-    if (e.touches.length > 1 || e.target.closest(".chips,.lang,.seg,input,textarea")) return;
+    if (e.touches.length > 1 || e.target.closest(".chips,.reel,.lang,.seg,input,textarea")) return;
     const p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; t0 = performance.now(); dx = 0; axis = null; panel = $(".panel.on");
   }, { passive: true });
   sheet.addEventListener("touchmove", e => {
