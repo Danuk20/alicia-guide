@@ -40,38 +40,6 @@
     "saved": "2026-12-09T06:01:01.437Z"
   },
   {
-    "file": "assets/place-koh-touch.jpg",
-    "media": "image",
-    "title": "Koh-rong-waterfront",
-    "creator": "TomFitzhenry",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "creditRequired": true,
-    "page": "https://commons.wikimedia.org/wiki/File:Koh-rong-waterfront.jpg",
-    "via": "Wikimedia Commons",
-    "credit": "\"Koh-rong-waterfront\" by TomFitzhenry, CC BY-SA 4.0, via Wikimedia Commons",
-    "notes": [
-      "Cropped to 4:5. Share-alike: the cropped version is shared under the same licence."
-    ],
-    "saved": "2026-12-09T06:01:01.438Z"
-  },
-  {
-    "file": "assets/place-long-set.jpg",
-    "media": "image",
-    "title": "Koh Rong Cambodia (Long Set Beach)",
-    "creator": "MoonsMoon",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "creditRequired": true,
-    "page": "https://commons.wikimedia.org/wiki/File:Koh_Rong_Cambodia.jpg",
-    "via": "Wikimedia Commons",
-    "credit": "\"Koh Rong Cambodia (Long Set Beach)\" by MoonsMoon, CC BY 4.0, via Wikimedia Commons",
-    "notes": [
-      "Cropped to 4:5."
-    ],
-    "saved": "2026-12-09T06:01:01.438Z"
-  },
-  {
     "file": "assets/place-sok-san.jpg",
     "media": "image",
     "title": "Sok San Beach bay Koh Rong",
@@ -86,5 +54,28 @@
       "Cropped to 4:5. Share-alike: the cropped version is shared under the same licence."
     ],
     "saved": "2026-12-09T06:01:01.438Z"
+  },
+  {
+    "file": "assets/place-long-set.jpg",
+    "media": "image",
+    "title": "Long Set Beach (aerial)",
+    "creator": "Provided by Alicia resort",
+    "note": "Owner-supplied photo; cropped to 4:5"
+  },
+  {
+    "file": "assets/place-koh-touch.jpg",
+    "media": "image",
+    "title": "Koh Touch village (aerial)",
+    "creator": "Provided by Alicia resort",
+    "note": "Owner-supplied photo; cropped to 4:5"
+  },
+  {
+    "file": "(inline SVG) island outline",
+    "media": "map data",
+    "title": "Koh Rong coastline, OSM relation 11598432",
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "licenseUrl": "https://www.openstreetmap.org/copyright",
+    "note": "Simplified (Douglas-Peucker) and projected"
   }
 ]
