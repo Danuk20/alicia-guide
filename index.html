@@ -119,10 +119,14 @@ a.row:active,summary.row:active{background:var(--press)}
 .copy.done{background:var(--green);color:#fff;box-shadow:none}
 
 /* Wi-Fi card: the one navy + gold moment, taken from the printed room card */
-.wifi{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 12px;margin-top:12px;padding:18px 18px 18px 20px;border-radius:var(--r);background:var(--ink);color:#fff;overflow:hidden}
-.wifi .lbl{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:rgba(255,255,255,.78)}
+.wifi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:12px;padding:18px 18px 18px 20px;border-radius:var(--r);background:var(--ink);color:#fff;overflow:hidden}
+.wifi .lbl{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#fff}
 .wifi .lbl svg.i{width:20px;height:20px;color:var(--gold)}
-.wifi .lbl span{margin-left:auto;font-weight:400}
+.wifi .net{margin-top:2px;font-size:15px;color:rgba(255,255,255,.72)}
+.wifi .copy{margin-top:14px}
+.wifi .waves{position:absolute;right:0;bottom:0;width:min(52%,210px);height:auto;aspect-ratio:1;pointer-events:none;fill:var(--gold);stroke:var(--gold);stroke-width:16;stroke-linecap:round}
+.wifi .waves path{fill:none}
+.wifi > :not(.waves){position:relative;z-index:1}
 .wifi .pwl{display:block;margin-top:12px;font-size:13px;color:rgba(255,255,255,.66)}
 .wifi .pw{color:#fff;display:block;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:2px}
 .wifi .copy{height:44px;padding:0 16px;background:#fff;box-shadow:none}
@@ -484,8 +488,8 @@ function renderEssentials(){
     <div class="row">${tile("door","#B07A12")}
       <div class="body"><b>${T("checkout")}</b><span>${T("checkoutSub")}</span></div>
       <div class="trail"><span class="big">${lang==="en"?"11 AM":"11:00"}</span></div></div>`;
-  $("#wifiCard").innerHTML = `<div class="wifi">
-      <div class="lbl">${ic("wifi")}${T("wifi")}<span>${T("net")}: ${esc(C.wifiName)}</span></div>
+  $("#wifiCard").innerHTML = `<div class="wifi"><svg class="waves" viewBox="0 0 200 200" aria-hidden="true"><path d="M130 176A46 46 0 0 1 176 130" opacity=".6"/><path d="M88 176A88 88 0 0 1 176 88" opacity=".36"/><path d="M46 176A130 130 0 0 1 176 46" opacity=".2"/><circle cx="176" cy="176" r="12" opacity=".75"/></svg>
+      <div class="lbl">${ic("wifi")}${T("wifi")}</div><div class="net">${T("net")}: ${esc(C.wifiName)}</div>
       <div><small class="pwl">${T("pass")}</small><strong class="pw" id="pw">${esc(C.wifiPass)}</strong></div>
       <button class="copy" data-copy="${esc(C.wifiPass)}" aria-label="${T("copy")} ${T("pass").toLowerCase()}">${ic("copy")}<span>${T("copy")}</span></button></div>`;
 }
