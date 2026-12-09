@@ -100,7 +100,11 @@ a.row:active,summary.row:active{background:var(--press)}
 .body span{display:block;font-size:15px;color:var(--ink-2);line-height:1.35;margin-top:2px}
 .trail{flex:none;display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:16px}
 .trail .big{font-size:17px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
-.chev{width:16px;height:16px;color:#B5B7C4;stroke-width:2.4;transition:transform .25s var(--ease)}
+.chev{width:16px;height:16px;color:#9EA1B3;transition:transform .25s var(--ease)}
+.ext{width:18px;height:18px;color:#9EA1B3}
+.mmw{position:relative;display:block}
+.ext-b{position:absolute;right:-5px;top:-5px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:0 1px 4px rgba(10,18,40,.18)}
+.ext-b svg.i{width:13px;height:13px}
 .status{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .status svg.i{width:12px;height:12px;stroke-width:3}
 .status.open{color:var(--green);background:var(--green-bg)}
@@ -162,7 +166,7 @@ a.row:active .mm{transform:scale(.97)}
 /* Expandable rows */
 details.item > summary{list-style:none;cursor:pointer}
 details.item > summary::-webkit-details-marker{display:none}
-details.item[open] .chev{transform:rotate(90deg)}
+details.item[open] .chev{transform:rotate(180deg)}
 .more{padding:2px 14px 16px 62px;animation:in .3s var(--ease)}
 .more ul{list-style:none;display:grid;gap:6px}
 .more li{font-size:16px;line-height:1.4;position:relative;padding-left:16px}
@@ -496,7 +500,7 @@ function renderEssentials(){
   $("#essentials").innerHTML = `
     <details class="item"><summary class="row">${tile("bell","#1B2452")}
       <div class="body"><b>${T("reception")}</b><span>${stInline([6,22])}</span></div>
-      <div class="trail">${ic("chev","i chev")}</div></summary>
+      <div class="trail">${ic("down","i chev")}</div></summary>
       <div class="more"><ul>${hoursLi([6,22])}<li>${esc(T("receptionSub"))}</li></ul>
       ${askBtn(T("askReception"), L({en:"Hi! Could you please bring ",ru:"Здравствуйте! Можно, пожалуйста, ",zh:"您好！请帮我送来 ",fr:"Bonjour ! Pourriez-vous nous apporter ",it:"Buongiorno! Potreste portarci ",es:"¡Hola! ¿Podrían traernos "}))}
       <div class="note">${esc(L(NOTE)).replace("{call}",`<a href="https://wa.me/${C.wa}" target="_blank" rel="noopener">${esc(L(CALLW))}</a>`)}</div></div></details>
@@ -517,14 +521,14 @@ function renderServices(){
     const map = s.map ? `<a class="maplink" href="${s.map.url}" target="_blank" rel="noopener">${ic("pin")}${esc(L(s.map.name))}${ic("go","i go")}</a>` : "";
     return `<details class="item"><summary class="row">${tile(s.icon,s.c)}
       <div class="body"><b>${esc(L(s.title))}</b><span>${sub}</span></div>
-      <div class="trail">${trail}${ic("chev","i chev")}</div></summary>
+      <div class="trail">${trail}${ic("down","i chev")}</div></summary>
       <div class="more"><ul>${s.hours?hoursLi(s.hours):""}${L(s.pts).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${s.ask?askBtn(L(s.ask.label),L(s.ask.msg)):""}${map}</div></details>`;
   }).join("");
 }
 function renderCoconut(){
   $("#coconutCap").innerHTML = `<span class="tag" style="background:var(--group)">${ic("walk")}${T("walk")}</span><span class="tag" style="background:var(--group)">${ic("sunrise")}${T("sunrise")}</span>`;
   $("#coconut").innerHTML = COCONUT.map(p => `<a class="row" href="${p.url}" target="_blank" rel="noopener">${tile(p.icon,p.c)}
-    <div class="body"><b>${esc(L(p.name))}</b><span>${esc(L(p.sub))}</span></div><div class="trail">${ic("chev","i chev")}</div></a>`).join("");
+    <div class="body"><b>${esc(L(p.name))}</b><span>${esc(L(p.sub))}</span></div><div class="trail">${ic("go","i ext")}</div></a>`).join("");
 }
 function renderChips(){
   $("#chips").innerHTML = ["all","beach","village","food"].map(k => `<button class="chip" aria-pressed="${k===filter}" data-filter="${k}">${T(k)}</button>`).join("");
@@ -544,7 +548,7 @@ function renderPlaces(){
       const tags = (p.xy ? distTag(p) : "") + (p.where ? `<span class="tag">${ic("pin")}${esc(L(p.where))}</span>` : "") + (p.tags||[]).filter(t=>t!=="top").map(t => `<span class="tag">${ic(t)}${T(t)}</span>`).join("");
       return `<a class="row" href="${p.url}" target="_blank" rel="noopener" aria-label="${esc(L(p.name))}, ${T("map")}">${p.img ? `<img class="thumb" src="${p.img}" alt="" width="44" height="44" loading="lazy" decoding="async">` : tile(p.icon,CAT_COLOR[cat])}
         <div class="body"><b>${esc(L(p.name))}</b>${p.d?`<span>${esc(L(p.d))}</span>`:""}${tags?`<div class="tags">${tags}</div>`:""}</div>
-        <div class="trail">${p.xy ? miniMap(p) : ic("pin","i pin")}</div></a>`;
+        <div class="trail">${p.xy ? `<span class="mmw">${miniMap(p)}<span class="ext-b">${ic("go")}</span></span>` : ic("go","i ext")}</div></a>`;
     }).join("")}</div>`).join("");
 }
 function renderBar(){
