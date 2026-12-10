@@ -424,7 +424,8 @@ async function resize(file, max = 1400){
   const bmp = await createImageBitmap(file, {imageOrientation: "from-image"});
   const k = Math.min(1, max / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(bmp, 0, 0, w, h);
-  return new Promise(r => cv.toBlob(r, "image/jpeg", .82));
+  const webp = await new Promise(r => cv.toBlob(r, "image/webp", .78));
+  return webp && webp.type === "image/webp" ? webp : new Promise(r => cv.toBlob(r, "image/jpeg", .82));
 }
 async function upload(input, o){
   if (!cfg.token) { alert("Сначала подключите GitHub (шестерёнка вверху)."); input.value = ""; return; }
@@ -434,7 +435,7 @@ async function upload(input, o){
     ph.className = "ph busy"; ph.innerHTML = `<img src="${URL.createObjectURL(file)}" alt="">`; box.insertBefore(ph, input.closest(".add-ph"));
     try {
       status("Загружаю фото…");
-      const blob = await resize(file), path = `assets/u/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}.jpg`;
+      const blob = await resize(file), path = `assets/u/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}.${blob.type === "image/webp" ? "webp" : "jpg"}`;
       await put(path, new Uint8Array(await blob.arrayBuffer()), "Admin: add photo");
       blobs[path] = URL.createObjectURL(blob);
       if (many) set(o, k, [...(get(o, k) || []), path]); else set(o, k, path);

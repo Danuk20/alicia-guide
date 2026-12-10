@@ -135,32 +135,38 @@ window.CONTENT = {
     "en": [
      "We'll take you to Long Set Beach and bring you back",
      "No fixed timetable — whenever suits you",
-     "Please message us about 30 minutes in advance"
+     "Please message us about 30 minutes in advance",
+     "After 5 PM you can take a tuk-tuk — $5 to Long Set Beach, we can book it for you"
     ],
     "ru": [
      "Отвезём на Long Set Beach и заберём обратно",
      "Ездим без расписания — когда удобно вам",
-     "Пожалуйста, напишите нам примерно за 30 минут"
+     "Пожалуйста, напишите нам примерно за 30 минут",
+     "После 17:00 можно поехать на тук-туке — $5 до Long Set Beach, можем заказать его для вас"
     ],
     "zh": [
      "送您前往 Long Set Beach，也可接您回酒店",
      "无固定班次，按您的时间安排",
-     "请提前约 30 分钟告知我们"
+     "请提前约 30 分钟告知我们",
+     "17:00 以后可乘坐嘟嘟车，到 Long Set Beach 5 美元，我们可以帮您预订"
     ],
     "fr": [
      "Nous vous conduisons à Long Set Beach et venons vous rechercher",
      "Pas d'horaires fixes — selon vos envies",
-     "Merci de nous écrire environ 30 minutes à l'avance"
+     "Merci de nous écrire environ 30 minutes à l'avance",
+     "Après 17 h, vous pouvez prendre un tuk-tuk — 5 $ jusqu'à Long Set Beach, nous pouvons le réserver pour vous"
     ],
     "it": [
      "Vi accompagniamo a Long Set Beach e vi riportiamo indietro",
      "Nessun orario fisso — quando vi è comodo",
-     "Scriveteci circa 30 minuti prima"
+     "Scriveteci circa 30 minuti prima",
+     "Dopo le 17:00 potete prendere un tuk-tuk — 5 $ fino a Long Set Beach, possiamo prenotarlo noi"
     ],
     "es": [
      "Le llevamos a Long Set Beach y le traemos de vuelta",
      "Sin horario fijo — cuando le venga bien",
-     "Escríbanos unos 30 minutos antes, por favor"
+     "Escríbanos unos 30 minutos antes, por favor",
+     "Después de las 17:00 puede tomar un tuk-tuk — 5 $ hasta Long Set Beach, podemos pedirlo por usted"
     ]
    },
    "ask": {
@@ -337,7 +343,7 @@ window.CONTENT = {
    "id": "laundry",
    "icon": "wash",
    "c": "#2F7CC9",
-   "photo": "assets/laundry.jpg",
+   "photo": "assets/laundry.webp",
    "title": {
     "en": "Laundry",
     "ru": "Прачечная",
@@ -513,8 +519,8 @@ window.CONTENT = {
    "side": "se",
    "how": "shuttle",
    "g": [
-    "assets/g/long-set-1.jpg",
-    "assets/g/long-set-2.jpg"
+    "assets/g/long-set-1.webp",
+    "assets/g/long-set-2.webp"
    ],
    "f": {
     "en": [
@@ -556,7 +562,7 @@ window.CONTENT = {
    "cat": "beach",
    "icon": "beach",
    "name": "Long Set Beach",
-   "img": "assets/place-long-set.jpg",
+   "img": "assets/place-long-set.webp",
    "url": "https://maps.app.goo.gl/uQsVhUHpKu7JDs9k9",
    "d": {
     "en": "Plenty of restaurants, shops and activities — and fire shows are held right on the beach",
@@ -625,7 +631,7 @@ window.CONTENT = {
   {
    "side": "w",
    "g": [
-    "assets/g/long-beach-1.jpg"
+    "assets/g/long-beach-1.webp"
    ],
    "f": {
     "en": [
@@ -667,7 +673,7 @@ window.CONTENT = {
    "cat": "beach",
    "icon": "sunset",
    "name": "Long Beach",
-   "img": "assets/place-long-beach.jpg",
+   "img": "assets/place-long-beach.webp",
    "tags": [
     "top",
     "sunset"
@@ -797,7 +803,7 @@ window.CONTENT = {
   {
    "side": "n",
    "g": [
-    "assets/g/prek-svay-1.jpg"
+    "assets/g/prek-svay-1.webp"
    ],
    "f": {
     "en": [
@@ -853,8 +859,8 @@ window.CONTENT = {
   {
    "side": "w",
    "g": [
-    "assets/g/sok-san-1.jpg",
-    "assets/g/sok-san-2.jpg"
+    "assets/g/sok-san-1.webp",
+    "assets/g/sok-san-2.webp"
    ],
    "f": {
     "en": [
@@ -889,7 +895,7 @@ window.CONTENT = {
    "km": 9.1,
    "cat": "village",
    "icon": "drop",
-   "img": "assets/place-sok-san.jpg",
+   "img": "assets/place-sok-san.webp",
    "name": {
     "en": "Sok San Village + waterfall",
     "ru": "Деревня Sok San и водопад",
@@ -912,11 +918,11 @@ window.CONTENT = {
    "side": "s",
    "how": "shuttleNear",
    "g": [
-    "assets/g/koh-touch-1.jpg",
-    "assets/g/koh-touch-2.jpg",
-    "assets/g/koh-touch-3.jpg",
-    "assets/g/koh-touch-4.jpg",
-    "assets/g/koh-touch-5.jpg"
+    "assets/g/koh-touch-1.webp",
+    "assets/g/koh-touch-2.webp",
+    "assets/g/koh-touch-3.webp",
+    "assets/g/koh-touch-4.webp",
+    "assets/g/koh-touch-5.webp"
    ],
    "f": {
     "en": [
@@ -957,7 +963,7 @@ window.CONTENT = {
    "km": 5.7,
    "cat": "village",
    "icon": "home",
-   "img": "assets/place-koh-touch.jpg",
+   "img": "assets/place-koh-touch.webp",
    "name": {
     "en": "Koh Touch Village",
     "ru": "Деревня Koh Touch",

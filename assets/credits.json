@@ -1,6 +1,6 @@
 [
   {
-    "file": "assets/hero-long-beach.jpg",
+    "file": "assets/hero-long-beach.webp",
     "media": "image",
     "ref": "commons:62746608",
     "title": "Long-beach-kog-rong-cambodia",
@@ -24,7 +24,7 @@
     "saved": "2026-12-08T06:52:40.014Z"
   },
   {
-    "file": "assets/place-long-beach.jpg",
+    "file": "assets/place-long-beach.webp",
     "media": "image",
     "title": "Long-beach-kog-rong-cambodia",
     "creator": "TomFitzhenry",
@@ -40,7 +40,7 @@
     "saved": "2026-12-09T06:01:01.437Z"
   },
   {
-    "file": "assets/place-sok-san.jpg",
+    "file": "assets/place-sok-san.webp",
     "media": "image",
     "title": "Sok San Beach bay Koh Rong",
     "creator": "Wikirictor",
@@ -56,14 +56,14 @@
     "saved": "2026-12-09T06:01:01.438Z"
   },
   {
-    "file": "assets/place-long-set.jpg",
+    "file": "assets/place-long-set.webp",
     "media": "image",
     "title": "Long Set Beach (aerial)",
     "creator": "Provided by Alicia resort",
     "note": "Owner-supplied photo; cropped to 4:5"
   },
   {
-    "file": "assets/place-koh-touch.jpg",
+    "file": "assets/place-koh-touch.webp",
     "media": "image",
     "title": "Koh Touch village (aerial)",
     "creator": "Provided by Alicia resort",
@@ -79,7 +79,7 @@
     "note": "Simplified (Douglas-Peucker) and projected"
   },
   {
-    "file": "assets/g/sok-san-2.jpg",
+    "file": "assets/g/sok-san-2.webp",
     "media": "image",
     "ref": "openverse:83579cb8-29af-42ea-9680-28ee35a2f46f",
     "title": "Waterfall on Koh Rong Island, Cambodia, near Sok San Village, August 2012",
@@ -104,7 +104,7 @@
     "saved": "2026-12-10T01:22:16.226Z"
   },
   {
-    "file": "assets/g/koh-touch-5.jpg",
+    "file": "assets/g/koh-touch-5.webp",
     "media": "image",
     "ref": "openverse:b2530678-e983-43d4-965b-e799b438d651",
     "title": "Koh Tuich Island off Koh Rong Island beach, June 2014",
@@ -129,7 +129,7 @@
     "saved": "2026-12-10T01:22:18.693Z"
   },
   {
-    "file": "assets/g/koh-touch-3.jpg",
+    "file": "assets/g/koh-touch-3.webp",
     "media": "image",
     "ref": "openverse:7e2ee005-c5bd-40df-bc11-c4d9f9333e77",
     "title": "Koh Rong - Cambodia (50925116073)",
@@ -153,7 +153,7 @@
     "saved": "2026-12-10T01:22:20.407Z"
   },
   {
-    "file": "assets/g/prek-svay-1.jpg",
+    "file": "assets/g/prek-svay-1.webp",
     "media": "image",
     "ref": "openverse:febf083e-853b-421c-a9a0-ba6f42009f2e",
     "title": "Prek Svay Village Koh Rong",
@@ -178,7 +178,7 @@
     "saved": "2026-12-10T01:22:22.495Z"
   },
   {
-    "file": "assets/g/koh-touch-4.jpg",
+    "file": "assets/g/koh-touch-4.webp",
     "media": "image",
     "ref": "openverse:9f8e397e-bad2-4579-8287-dffb3cb270f4",
     "title": "Koh Rong - Cambodia (50925930302)",
@@ -202,7 +202,7 @@
     "saved": "2026-12-10T01:22:28.814Z"
   },
   {
-    "file": "assets/g/long-set-2.jpg",
+    "file": "assets/g/long-set-2.webp",
     "media": "image",
     "ref": "commons:194102678",
     "title": "Koh Rong Cambodia Long Set Beach",
@@ -226,7 +226,7 @@
     "saved": "2026-12-10T01:22:32.070Z"
   },
   {
-    "file": "assets/g/sok-san-1.jpg",
+    "file": "assets/g/sok-san-1.webp",
     "media": "image",
     "ref": "openverse:a0142ec8-1a8e-49cb-8731-5c9aba46891d",
     "title": "Sok San Beach bay Koh Rong",
