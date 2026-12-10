@@ -920,27 +920,33 @@ window.CONTENT = {
    ],
    "f": {
     "en": [
-     "Boats from Sihanoukville stop at the pier here, and at other piers too, such as Long Set Beach",
+     "A big choice of cafés and restaurants",
+     "The road to Koh Touch is not in the best condition",
      "The village is named after the tiny island offshore: Koh Touch means “small island”"
     ],
     "ru": [
-     "Сюда приходят лодки из Сиануквиля; они останавливаются и на других пирсах, например на Long Set Beach",
+     "Большой выбор кафе и ресторанов",
+     "Дорога до Koh Touch не в лучшем состоянии",
      "Деревня названа в честь крошечного островка напротив: Koh Touch значит «маленький остров»"
     ],
     "zh": [
-     "来自西哈努克港的船会停靠这里的码头，也会停靠其他码头，例如 Long Set Beach",
+     "咖啡馆和餐厅选择很多",
+     "去 Koh Touch 的路况不太好",
      "村名来自对面的小岛：Koh Touch 意为「小岛」"
     ],
     "fr": [
-     "Les bateaux de Sihanoukville s'arrêtent à l'embarcadère du village, et à d'autres aussi, comme à Long Set Beach",
+     "Un grand choix de cafés et de restaurants",
+     "La route vers Koh Touch n'est pas en très bon état",
      "Le village doit son nom au petit îlot en face : Koh Touch signifie « petite île »"
     ],
     "it": [
-     "Le barche da Sihanoukville fermano al molo del villaggio, e anche ad altri moli, come quello di Long Set Beach",
+     "Tanta scelta di caffè e ristoranti",
+     "La strada per Koh Touch non è in ottime condizioni",
      "Il villaggio prende il nome dall'isolotto di fronte: Koh Touch significa «piccola isola»"
     ],
     "es": [
-     "Los barcos desde Sihanoukville paran en el muelle del pueblo, y también en otros, como el de Long Set Beach",
+     "Mucha variedad de cafés y restaurantes",
+     "La carretera a Koh Touch no está en muy buen estado",
      "El pueblo debe su nombre al islote de enfrente: Koh Touch significa «isla pequeña»"
     ]
    },
