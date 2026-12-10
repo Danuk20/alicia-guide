@@ -485,7 +485,7 @@ const UI = {
   routeTitle:{en:"How to walk there",ru:"Как пройти",zh:"步行路线",fr:"Y aller à pied",it:"Come arrivarci a piedi",es:"Cómo llegar a pie"},
   reception:{en:"Reception",ru:"Ресепшен",zh:"前台",fr:"Réception",it:"Reception",es:"Recepción"},
   m30:{en:"30 m",ru:"30 м",zh:"30 米",fr:"30 m",it:"30 m",es:"30 m"},
-  routeSteps:{en:["From reception, walk straight along the road for about 30 m","Turn left onto the path","The path meets a dirt road: turn left","Go straight to the Telemart shop; the beach is on your right"],ru:["От ресепшена идите прямо по дороге около 30 м","Сверните налево на тропинку","Тропинка упрётся в грунтовую дорогу: поверните налево","Идите прямо до магазина Telemart, пляж справа"],zh:["从前台沿道路直走约 30 米","左转走上小路","小路通到一条土路，左转","直走到 Telemart 商店，海滩在右手边"],fr:["Depuis la réception, marchez tout droit sur la route environ 30 m","Tournez à gauche sur le sentier","Le sentier rejoint un chemin de terre : tournez à gauche","Continuez tout droit jusqu'à la boutique Telemart ; la plage est sur votre droite"],it:["Dalla reception camminate dritto lungo la strada per circa 30 m","Girate a sinistra sul sentiero","Il sentiero arriva a una strada sterrata: girate a sinistra","Proseguite dritto fino al negozio Telemart; la spiaggia è sulla destra"],es:["Desde la recepción, camine recto por la carretera unos 30 m","Gire a la izquierda por el sendero","El sendero llega a un camino de tierra: gire a la izquierda","Siga recto hasta la tienda Telemart; la playa queda a su derecha"]},
+  routeSteps:{en:["From reception, walk straight along the road for about 30 m","Turn left onto the side road","At the end of the road, turn left: the beach is on your right"],ru:["От ресепшена идите прямо по дороге около 30 м","Сверните налево на дорогу","В конце дороги поверните налево — пляж будет справа"],zh:["从前台沿道路直走约 30 米","左转进入小路","走到路的尽头左转，海滩就在右手边"],fr:["Depuis la réception, marchez tout droit sur la route environ 30 m","Tournez à gauche dans la petite route","Au bout de la route, tournez à gauche : la plage est sur votre droite"],it:["Dalla reception camminate dritto lungo la strada per circa 30 m","Girate a sinistra nella stradina","In fondo alla strada girate a sinistra: la spiaggia è sulla destra"],es:["Desde la recepción, camine recto por la carretera unos 30 m","Gire a la izquierda por el camino","Al final del camino, gire a la izquierda: la playa queda a su derecha"]},
   placePin:{en:"This place",ru:"Это место",zh:"此地",fr:"Ce lieu",it:"Questo luogo",es:"Este lugar"},
   details:{en:"Details",ru:"Подробнее",zh:"详情",fr:"Détails",it:"Dettagli",es:"Detalles"},
   prev:{en:"Previous photo",ru:"Предыдущее фото",zh:"上一张",fr:"Photo précédente",it:"Foto precedente",es:"Foto anterior"},
@@ -640,14 +640,13 @@ const routeMap = () => `<div class="route"><b class="route-t">${T("routeTitle")}
 <path class="sea" d="M262 0C276 60 284 120 290 160S330 240 350 262V0Z"/><path class="sand" d="M262 0C276 60 284 120 290 160S330 240 350 262"/>
 <path class="road" d="M-10 240C30 226 90 236 120 243S220 290 270 330"/>
 <path class="track" d="M250 290L218 162L208 20"/>
-<path class="walk" d="M52 228L120 242C128 214 146 184 168 174L218 162L210 44"/>
+<path class="walk" d="M52 228L120 242C128 214 146 184 168 174L218 162L213 98"/>
 <circle class="rc" cx="52" cy="228" r="7"/><text x="40" y="214" text-anchor="middle">${T("reception")}</text>
 <text x="88" y="266" text-anchor="middle" class="dim">${T("m30")}</text>
 <g class="n"><circle cx="86" cy="236" r="9"/><text x="86" y="240">1</text></g>
 <g class="n"><circle cx="120" cy="242" r="9"/><text x="120" y="246">2</text></g>
 <g class="n"><circle cx="218" cy="162" r="9"/><text x="218" y="166">3</text></g>
-<g class="n"><circle cx="214" cy="104" r="9"/><text x="214" y="108">4</text></g>
-<circle class="pc" cx="210" cy="36" r="8"/><text x="196" y="26" text-anchor="end" class="dim">Telemart</text><text x="318" y="112" text-anchor="middle">Coconut</text><text x="318" y="125" text-anchor="middle">Beach</text>
+<circle class="pc" cx="213" cy="96" r="8"/><text x="318" y="112" text-anchor="middle">Coconut</text><text x="318" y="125" text-anchor="middle">Beach</text>
 </svg><ol>${T("routeSteps").map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`;
 const distTag = p => p.km > 0.6 ? `<span>${ic("pin")}${T("dist").replace("{d}", fmtKm(p.km))}</span>` : `<span>${ic("walk")}${T("walk")}</span>`;
 function renderReel(){
