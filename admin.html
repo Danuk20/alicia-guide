@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Alicia resort · Админка гида</title>
+<link rel="icon" type="image/png" href="assets/logo-240.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--group:#F2F2F7;--press:#E5E5EA;--ink:#1B2452;--ink-2:#4A5070;--sep:#E3E4EA;--gold:#E2A93B;--green:#178A4C;--red:#C2372F;--r:14px;--ease:cubic-bezier(.23,1,.32,1);
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);letter-spacing:-.011em;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+::selection{background:rgba(226,169,59,.35)}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px;border-radius:10px}
+svg.i{width:20px;height:20px;fill:currentColor;flex:none}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--sep)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.head{display:flex;align-items:center;gap:12px;padding:12px 0 10px}
+.head img{width:36px;height:36px}
+.head h1{font-size:18px;font-weight:600;flex:1;line-height:1.2}
+.head h1 small{display:block;font-size:13px;font-weight:400;color:var(--ink-2)}
+.icon-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:var(--group);font-size:14px;font-weight:500;transition:transform .16s var(--ease)}
+.icon-btn:active{transform:scale(.96)}
+.secs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
+.secs::-webkit-scrollbar{display:none}
+.secs button{flex:none;height:34px;padding:0 14px;border-radius:999px;background:var(--group);font-size:15px;font-weight:500;color:var(--ink-2)}
+.secs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.langs{display:flex;align-items:center;gap:4px;padding:0 0 10px;font-size:13px;color:var(--ink-2)}
+.langs span{margin-right:4px}
+.langs button{height:28px;min-width:38px;padding:0 8px;border-radius:8px;background:var(--group);font-size:13px;font-weight:600;color:var(--ink-2)}
+.langs button[aria-pressed="true"]{background:var(--gold);color:#3D2A00}
+
+main{padding:16px 0 120px}
+h2{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:8px 0 4px}
+.lead{color:var(--ink-2);font-size:15px;margin-bottom:14px}
+.card{background:var(--group);border-radius:var(--r);margin-bottom:10px}
+.card > summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;min-height:60px}
+.card > summary::-webkit-details-marker{display:none}
+.card > summary .th{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:#DCE3EA;display:grid;place-items:center}
+.card > summary .th svg{width:24px;height:24px}
+.card > summary b{flex:1;min-width:0;font-weight:500;font-size:16px;line-height:1.3}
+.card > summary b small{display:block;font-weight:400;font-size:13px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:16px;height:16px;color:#9EA1B3;transition:transform .25s var(--ease)}
+.card[open] > summary .chev{transform:rotate(180deg)}
+.tools{display:flex;gap:4px}
+.tools button{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--ink-2)}
+.tools button:hover{background:var(--press)}
+.tools button.del{color:var(--red)}
+.tools svg{width:16px;height:16px;fill:currentColor}
+.fields{padding:4px 12px 14px;display:grid;gap:14px}
+.plain{background:var(--group);border-radius:var(--r);padding:14px 12px;display:grid;gap:14px}
+
+.f > label,.f > .lbl{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.f .tag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--gold);color:#3D2A00}
+.f .hint{font-size:13px;color:var(--ink-2);margin-top:4px}
+.f input[type=text],.f input[type=url],.f input[type=number],.f input[type=password],.f textarea,.f select{width:100%;border:1px solid #D9DBE3;border-radius:10px;background:#fff;padding:9px 11px;font-size:16px;line-height:1.4;transition:border-color .15s}
+.f textarea{resize:vertical;min-height:80px}
+.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--ink)}
+.f ::placeholder{color:#A3A7B8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hours{display:flex;align-items:center;gap:8px}
+.hours select{width:auto;flex:1}
+.check{display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--ink)}
+.checks{display:flex;flex-wrap:wrap;gap:16px}
+
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+.icons button{height:40px;border-radius:10px;background:#fff;display:grid;place-items:center;border:1.5px solid transparent}
+.icons button[aria-pressed="true"]{border-color:var(--ink)}
+.colors{display:flex;flex-wrap:wrap;gap:8px}
+.colors button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px transparent}
+.colors button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+
+.photos{display:flex;flex-wrap:wrap;gap:8px}
+.ph{position:relative;width:104px;height:78px;border-radius:10px;overflow:hidden;background:#DCE3EA}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .pb{position:absolute;top:4px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(10,18,40,.6);color:#fff}
+.ph .pb svg{width:12px;height:12px;fill:currentColor}
+.ph .pb.x{right:4px}.ph .pb.l{left:4px}
+.ph.busy::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='%231B2452' stroke-width='2.5' stroke-dasharray='40 20'/%3E%3C/svg%3E") center/28px no-repeat}
+.add-ph{width:104px;height:78px;border-radius:10px;border:1.5px dashed #B9BDCB;display:grid;place-items:center;align-content:center;gap:2px;font-size:12px;font-weight:500;color:var(--ink-2);cursor:pointer}
+.add-ph svg{width:20px;height:20px;fill:currentColor}
+.add-ph input{display:none}
+
+.mapbox{display:flex;gap:12px;align-items:flex-start}
+.mapbox svg.map{width:180px;height:174px;border-radius:12px;background:#CFDCE6;cursor:crosshair;flex:none}
+.map .land{fill:#fff}.map .h{fill:var(--gold);stroke:#fff;stroke-width:2.4}.map .o{fill:#9EA6BC}.map .p{fill:var(--ink);stroke:#fff;stroke-width:2.6}
+.mapbox .side{flex:1;display:grid;gap:10px}
+
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:var(--r);border:1.5px dashed #B9BDCB;font-weight:500;color:var(--ink-2);margin-top:4px}
+.add svg{width:18px;height:18px;fill:currentColor}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--sep);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.bar .msg{flex:1;font-size:14px;color:var(--ink-2);line-height:1.3}
+.bar .msg.dirty{color:#9A5B00}.bar .msg.ok{color:var(--green)}.bar .msg.err{color:var(--red)}
+.save{height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;transition:transform .16s var(--ease),opacity .2s}
+.save:active{transform:scale(.96)}
+.save:disabled{opacity:.4;cursor:default}
+.ghost{height:46px;padding:0 14px;border-radius:999px;background:var(--group);font-weight:500;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100% - 24px));margin:auto;color:var(--ink);box-shadow:0 20px 60px rgba(10,18,40,.3)}
+dialog::backdrop{background:rgba(10,18,40,.4)}
+dialog form{padding:20px;display:grid;gap:14px}
+dialog h3{font-size:19px;font-weight:600}
+dialog ol{padding-left:20px;font-size:14px;color:var(--ink-2);display:grid;gap:4px}
+dialog .btns{display:flex;justify-content:flex-end;gap:8px}
+.notice{background:#FFF1D6;color:#6B4300;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.loading{padding:60px 0;text-align:center;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<div id="sprite" hidden></div>
+<header class="top"><div class="wrap">
+  <div class="head"><img src="assets/logo-240.png" alt=""><h1>Админка гида<small>Alicia resort</small></h1>
+    <a class="icon-btn" href="./" target="_blank" rel="noopener">Открыть гид</a>
+    <button class="icon-btn" id="setBtn" type="button" aria-label="Настройки"><svg class="i" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Z"/></svg></button></div>
+  <nav class="secs" id="secs"></nav>
+  <div class="langs" id="langs"></div>
+</div></header>
+<main class="wrap" id="main"><p class="loading">Загружаю данные…</p></main>
+<div class="bar"><div class="wrap"><p class="msg" id="msg">Изменений нет</p><button class="save" id="saveBtn" type="button" disabled>Сохранить</button></div></div>
+
+<dialog id="setDlg"><form method="dialog" id="setForm">
+  <h3>Подключение к GitHub</h3>
+  <p style="font-size:15px">Админка сохраняет изменения прямо в репозиторий сайта. Для этого нужен ключ доступа GitHub. Он хранится только в этом браузере.</p>
+  <ol>
+    <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens</a>.</li>
+    <li>Repository access: <b>Only select repositories</b> → выберите репозиторий гида.</li>
+    <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
+    <li>Нажмите Generate token и вставьте его сюда.</li>
+  </ol>
+  <div class="f"><label for="tok">Ключ (token)</label><input type="password" id="tok" autocomplete="off" placeholder="github_pat_…"></div>
+  <div class="row2"><div class="f"><label for="repo">Репозиторий</label><input type="text" id="repo" placeholder="Danuk20/alicia-guide"></div>
+  <div class="f"><label for="branch">Ветка</label><input type="text" id="branch" placeholder="main"></div></div>
+  <div class="btns"><button class="ghost" value="forget" type="submit">Забыть ключ</button><button class="save" value="ok" type="submit">Готово</button></div>
+</form></dialog>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const LANGS = [["ru","RU"],["en","EN"],["zh","中文"],["fr","FR"],["it","IT"],["es","ES"]];
+const HOTEL = [102.3,66.2], KM_PER_UNIT = 0.147;
+const COLORS = ["#1B2452","#7A5CC7","#1C8F8A","#2B3A7A","#D9622B","#2F7CC9","#C2582F","#4E7D3A","#B07A12","#C2372F"];
+const CATS = [["beach","Пляжи"],["village","Деревни и природа"],["food","Еда и напитки"]];
+const SIDES = [["","—"],["e","Восточный берег"],["se","Юго-восточный берег"],["s","Юг острова"],["w","Западный берег"],["nw","Северо-запад острова"],["n","Север острова"],["in","В глубине острова, в джунглях"]];
+const HOWS = [["","Только байк"],["walk","Пешком (рядом с отелем)"],["shuttle","Бесплатный трансфер (+ байк)"],["shuttleNear","Трансфер до Long Set (+ байк)"]];
+const HOURS = Array.from({length:24},(_,h)=>[h, String(h).padStart(2,"0")+":00"]);
+
+const cfg = (() => { try { return JSON.parse(localStorage.getItem("alicia-admin")||"{}"); } catch(_) { return {}; } })();
+cfg.repo ||= "Danuk20/alicia-guide"; cfg.branch ||= "main";
+const saveCfg = () => localStorage.setItem("alicia-admin", JSON.stringify(cfg));
+
+let data = null, saved = "", sec = "hotel", ed = "ru";
+const blobs = {}; // path → local preview URL until the site redeploys
+
+// ---------- helpers ----------
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PLUS = `<svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg>`;
+const ic = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const get = (o, path) => path.split(".").reduce((a, k) => a == null ? a : a[k], o);
+const set = (o, path, v) => { const ks = path.split("."), last = ks.pop(); let t = o; for (const k of ks) { if (t[k] == null || typeof t[k] !== "object") t[k] = {}; t = t[k]; } t[last] = v; };
+const mlGet = (v, l) => v == null ? "" : typeof v === "string" ? v : (v[l] ?? "");
+const mlFallback = v => v == null ? "" : typeof v === "string" ? v : (v.en || Object.values(v).find(Boolean) || "");
+const mlSet = (cur, l, val) => {
+  if ((cur == null || typeof cur === "string") && l === "en") return val;
+  const o = cur == null ? {} : typeof cur === "string" ? {en: cur} : {...cur};
+  o[l] = val; return o;
+};
+const src = p => blobs[p] || p;
+const label = v => typeof v === "string" ? v : (v && (v.ru || v.en || Object.values(v)[0])) || "";
+
+// Deep clean before saving: no empty strings, objects or lists; a route needs a start.
+function prune(v){
+  if (Array.isArray(v)) { const a = v.map(prune).filter(x => x !== undefined); return a.length ? a : undefined; }
+  if (v && typeof v === "object") { const o = {}; for (const [k, x] of Object.entries(v)) { const y = prune(x); if (y !== undefined) o[k] = y; } return Object.keys(o).length ? o : undefined; }
+  if (typeof v === "string") return v.trim() === "" ? undefined : v;
+  if (v === false || v == null || Number.isNaN(v)) return undefined;
+  return v;
+}
+function clean(d){
+  const out = prune(JSON.parse(JSON.stringify(d)));
+  for (const s of out.services || []) { if (s.route && !s.route.from) delete s.route; if (s.ask && (!s.ask.label || !s.ask.msg)) delete s.ask; if (s.map && !s.map.url) delete s.map; }
+  out.services ||= []; out.coconut ||= []; out.places ||= [];
+  return out;
+}
+const serialize = d => "// Guide content. Edited from admin.html; safe to edit by hand too.\nwindow.CONTENT = " + JSON.stringify(clean(d), null, 1) + ";\n";
+
+// ---------- GitHub ----------
+const api = (path, opt = {}) => fetch(`https://api.github.com/repos/${cfg.repo}/contents/${path}`, {
+  ...opt, headers: {Accept: "application/vnd.github+json", Authorization: `Bearer ${cfg.token}`, ...(opt.headers || {})}
+}).then(async r => { if (!r.ok) { const e = new Error((await r.json().catch(() => ({}))).message || r.status); e.status = r.status; throw e; } return r.json(); });
+const b64 = bytes => { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+async function sha(path){ try { return (await api(`${path}?ref=${cfg.branch}`)).sha; } catch (e) { if (e.status === 404) return undefined; throw e; } }
+async function put(path, bytes, message){
+  return api(path, {method: "PUT", body: JSON.stringify({message, content: b64(bytes), branch: cfg.branch, sha: await sha(path)})});
+}
+const parseContent = t => JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+
+async function load(){
+  try {
+    if (cfg.token) { const f = await api(`content.js?ref=${cfg.branch}`); data = parseContent(unb64(f.content)); }
+    else data = parseContent(await (await fetch("content.js?t=" + Date.now(), {cache: "no-store"})).text());
+  } catch (e) {
+    $("#main").innerHTML = `<p class="loading">Не получилось загрузить данные: ${esc(e.message)}</p>`; return;
+  }
+  saved = serialize(data); render();
+}
+
+// ---------- field renderers ----------
+// Each field: {k: path, t: type, l: label, ...}. Types: ml, mlarea, mlines, text, url, hours, hour, bool, sel, tags, icon, color, photo, photos, map
+let uid = 0;
+function field(obj, f){
+  const id = "f" + (++uid), v = get(obj, f.k), langTag = `<span class="tag">${LANGS.find(l => l[0] === ed)[1]}</span>`;
+  const hint = f.h ? `<p class="hint">${f.h}</p>` : "";
+  const fb = ed !== "en" ? mlFallback(v) : "";
+  switch (f.t) {
+    case "ml": case "mlarea": {
+      const val = esc(mlGet(v, ed)), ph = fb && !mlGet(v, ed) ? `placeholder="${esc("Пусто — гости увидят: " + fb)}"` : "";
+      return `<div class="f"><label for="${id}">${f.l} ${langTag}</label>${f.t === "ml" ? `<input type="text" id="${id}" data-k="${f.k}" data-t="ml" value="${val}" ${ph}>` : `<textarea id="${id}" data-k="${f.k}" data-t="ml" rows="3" ${ph}>${val}</textarea>`}${hint}</div>`;
+    }
+    case "mlines": {
+      const cur = v && !Array.isArray(v) ? (v[ed] || []) : [], en = v && !Array.isArray(v) ? (v.en || []) : [];
+      const ph = ed !== "en" && !cur.length && en.length ? `placeholder="${esc("Пусто — гости увидят:\n" + en.join("\n"))}"` : `placeholder="Каждый пункт с новой строки"`;
+      return `<div class="f"><label for="${id}">${f.l} ${langTag}</label><textarea id="${id}" data-k="${f.k}" data-t="mlines" rows="${Math.max(3, cur.length + 1)}" ${ph}>${esc(cur.join("\n"))}</textarea><p class="hint">Каждый пункт с новой строки.${f.h ? " " + f.h : ""}</p></div>`;
+    }
+    case "text": case "url":
+      return `<div class="f"><label for="${id}">${f.l}</label><input type="${f.t === "url" ? "url" : "text"}" id="${id}" data-k="${f.k}" data-t="text" value="${esc(v ?? "")}" ${f.ph ? `placeholder="${esc(f.ph)}"` : ""}>${hint}</div>`;
+    case "hours": {
+      const [a, b] = Array.isArray(v) ? v : [null, null];
+      const opts = x => `<option value="">—</option>` + HOURS.map(([h, t]) => `<option value="${h}" ${h === x ? "selected" : ""}>${t}</option>`).join("");
+      return `<div class="f"><span class="lbl">${f.l}</span><div class="hours"><select data-k="${f.k}" data-t="hours" data-i="0" aria-label="${f.l}: с">${opts(a)}</select><span>–</span><select data-k="${f.k}" data-t="hours" data-i="1" aria-label="${f.l}: до">${opts(b)}</select></div>${hint || `<p class="hint">Оставьте «—», если часов нет. Если работает после полуночи, «до» может быть меньше «с».</p>`}</div>`;
+    }
+    case "hour":
+      return `<div class="f"><label for="${id}">${f.l}</label><select id="${id}" data-k="${f.k}" data-t="hour">${HOURS.map(([h, t]) => `<option value="${h}" ${h === v ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
+    case "bool":
+      return `<label class="check"><input type="checkbox" data-k="${f.k}" data-t="bool" ${v ? "checked" : ""}>${f.l}</label>`;
+    case "sel":
+      return `<div class="f"><label for="${id}">${f.l}</label><select id="${id}" data-k="${f.k}" data-t="sel">${f.o.map(([x, t]) => `<option value="${x}" ${(v ?? "") === x ? "selected" : ""}>${t}</option>`).join("")}</select>${hint}</div>`;
+    case "tags":
+      return `<div class="f"><span class="lbl">${f.l}</span><div class="checks">${f.o.map(([x, t]) => `<label class="check"><input type="checkbox" data-k="${f.k}" data-t="tag" value="${x}" ${(v || []).includes(x) ? "checked" : ""}>${t}</label>`).join("")}</div></div>`;
+    case "icon":
+      return `<div class="f"><span class="lbl">${f.l}</span><div class="icons">${ICONS.map(n => `<button type="button" data-k="${f.k}" data-t="icon" data-v="${n}" aria-pressed="${v === n}" aria-label="${n}">${ic(n)}</button>`).join("")}</div></div>`;
+    case "color":
+      return `<div class="f"><span class="lbl">${f.l}</span><div class="colors">${COLORS.map(c => `<button type="button" data-k="${f.k}" data-t="color" data-v="${c}" aria-pressed="${v === c}" aria-label="${c}" style="background:${c}"></button>`).join("")}</div></div>`;
+    case "photo": case "photos": {
+      const list = f.t === "photo" ? (v ? [v] : []) : (v || []);
+      const items = list.map((p, i) => `<div class="ph" data-path="${esc(p)}"><img src="${esc(src(p))}" alt="" loading="lazy">${f.t === "photos" && i ? `<button type="button" class="pb l" data-k="${f.k}" data-t="phleft" data-i="${i}" aria-label="Сдвинуть влево"><svg viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></svg></button>` : ""}<button type="button" class="pb x" data-k="${f.k}" data-t="phdel" data-m="${f.t}" data-i="${i}" aria-label="Удалить фото"><svg viewBox="0 0 256 256"><use href="#i-x"/></svg></button></div>`).join("");
+      const add = f.t === "photos" || !list.length ? `<label class="add-ph">${PLUS}${f.t === "photo" ? "Добавить" : "Добавить фото"}<input type="file" accept="image/*" ${f.t === "photos" ? "multiple" : ""} data-k="${f.k}" data-t="upload" data-m="${f.t}"></label>` : "";
+      return `<div class="f"><span class="lbl">${f.l}</span><div class="photos">${items}${add}</div>${hint}</div>`;
+    }
+    case "map": {
+      const xy = obj.xy, others = data.places.filter(p => p !== obj && p.xy).map(p => `<circle class="o" cx="${p.xy[0]}" cy="${p.xy[1]}" r="3.5"/>`).join("");
+      return `<div class="f"><span class="lbl">${f.l}</span><div class="mapbox"><svg class="map" viewBox="-4 -2 120 116" data-t="map"><use href="#isl" class="land"/>${others}<circle class="h" cx="${HOTEL[0]}" cy="${HOTEL[1]}" r="5"/>${xy ? `<circle class="p" cx="${xy[0]}" cy="${xy[1]}" r="6.5"/>` : ""}</svg>
+        <div class="side"><p class="hint" style="margin:0">Нажмите на карту, чтобы поставить точку. Золотая — отель, серые — другие места.</p>
+        <div class="f"><label for="${id}">Расстояние от отеля по прямой, км</label><input type="number" step="0.1" min="0" id="${id}" data-k="km" data-t="num" value="${obj.km ?? ""}"><p class="hint">Считается само по точке. До 0,6 км гид пишет «5–7 мин пешком».</p></div></div></div></div>`;
+    }
+  }
+  return "";
+}
+
+// ---------- schemas ----------
+const HOTEL_F = [
+  {k: "wa", t: "text", l: "Номер WhatsApp", h: "Только цифры, с кодом страны: 855…"},
+  {k: "wifiName", t: "text", l: "Wi-Fi: название сети"},
+  {k: "wifiPass", t: "text", l: "Wi-Fi: пароль"},
+  {k: "reception", t: "hours", l: "Ресепшен: часы работы"},
+  {k: "checkout", t: "hour", l: "Выезд (check-out)"},
+  {k: "receptionMsg", t: "ml", l: "Начало сообщения кнопки «Написать на ресепшен»"},
+  {k: "note", t: "mlarea", l: "Заметка про ночное время", h: "{call} заменяется ссылкой «позвоните нам в WhatsApp»."},
+];
+const SVC_F = [
+  {k: "title", t: "ml", l: "Название"},
+  {k: "sub", t: "ml", l: "Подзаголовок", h: "Не показывается, если заполнен маршрут."},
+  {k: "hours", t: "hours", l: "Часы работы"},
+  {k: "price", t: "ml", l: "Цена", h: "Например: $5 или $9 / сутки"},
+  {k: "free", t: "bool", l: "Бесплатно (пометка «Бесплатно»)"},
+  {k: "pts", t: "mlines", l: "Пункты, которые видно при раскрытии"},
+  {k: "route.from", t: "ml", l: "Маршрут: откуда", h: "Например Long Set Beach. Пусто — маршрута нет."},
+  {k: "route.to", t: "ml", l: "Маршрут: куда"},
+  {k: "route.both", t: "bool", l: "Маршрут в обе стороны (⇄)"},
+  {k: "ask.label", t: "ml", l: "Кнопка WhatsApp: надпись", h: "Пусто — кнопки нет."},
+  {k: "ask.msg", t: "mlarea", l: "Кнопка WhatsApp: текст сообщения"},
+  {k: "map.name", t: "ml", l: "Ссылка на карту: подпись"},
+  {k: "map.url", t: "url", l: "Ссылка на карту: адрес Google Maps", ph: "https://maps.app.goo.gl/…"},
+  {k: "photo", t: "photo", l: "Фото (видно при раскрытии)"},
+  {k: "icon", t: "icon", l: "Иконка"},
+  {k: "c", t: "color", l: "Цвет иконки"},
+];
+const NEAR_F = [
+  {k: "name", t: "ml", l: "Название"},
+  {k: "sub", t: "ml", l: "Описание"},
+  {k: "url", t: "url", l: "Ссылка Google Maps", ph: "https://maps.app.goo.gl/…"},
+  {k: "icon", t: "icon", l: "Иконка"},
+  {k: "c", t: "color", l: "Цвет иконки"},
+];
+const PLACE_F = [
+  {k: "cat", t: "sel", l: "Раздел", o: CATS},
+  {k: "name", t: "ml", l: "Название"},
+  {k: "d", t: "mlarea", l: "Описание", h: "В списке видны первые две строки, целиком — при раскрытии."},
+  {k: "img", t: "photo", l: "Обложка", h: "Если есть, место показывается большой карточкой и попадает в ленту фото сверху."},
+  {k: "g", t: "photos", l: "Галерея (листается при раскрытии)", h: "Порядок можно менять стрелкой на фото."},
+  {k: "xy", t: "map", l: "Где на острове"},
+  {k: "side", t: "sel", l: "Часть острова", o: SIDES},
+  {k: "how", t: "sel", l: "Как добраться", o: HOWS},
+  {k: "tags", t: "tags", l: "Метки", o: [["sunrise", "Рассвет"], ["sunset", "Закат"]]},
+  {k: "where", t: "ml", l: "Где находится (для кафе)", h: "Например: Long Set Beach"},
+  {k: "f", t: "mlines", l: "Факты и советы"},
+  {k: "url", t: "url", l: "Ссылка Google Maps", ph: "https://maps.app.goo.gl/…"},
+  {k: "icon", t: "icon", l: "Иконка (если нет точки на карте)"},
+];
+const SECS = {
+  hotel: {t: "Отель", lead: "Контакты, Wi-Fi и часы ресепшена."},
+  services: {t: "Услуги", lead: "Уборка, трансфер, тук-тук, байк, прачечная. Порядок здесь — порядок в гиде.", list: "services", f: SVC_F, title: "Новая услуга", blank: () => ({icon: "star", c: "#1B2452", title: {ru: "Новая услуга"}})},
+  near: {t: "Рядом с отелем", lead: "Рестораны и магазин у Coconut Beach.", list: "coconut", f: NEAR_F, blank: () => ({icon: "food", c: "#C2582F", name: {ru: "Новое место"}})},
+  places: {t: "Места на острове", lead: "Пляжи, деревни, кафе. Внутри раздела порядок здесь — порядок в гиде.", list: "places", f: PLACE_F, blank: () => ({cat: "beach", icon: "pin", side: "", name: {ru: "Новое место"}})},
+};
+
+// ---------- render ----------
+let ICONS = [];
+function render(){
+  $("#secs").innerHTML = Object.entries(SECS).map(([k, s]) => `<button type="button" data-sec="${k}" aria-pressed="${k === sec}">${s.t}</button>`).join("");
+  $("#langs").innerHTML = `<span>Язык текста:</span>` + LANGS.map(([k, t]) => `<button type="button" data-ed="${k}" aria-pressed="${k === ed}">${t}</button>`).join("");
+  const S = SECS[sec], open = [...document.querySelectorAll("details.card")].map(d => d.open);
+  let html = `<h2>${S.t}</h2><p class="lead">${S.lead}</p>`;
+  if (!cfg.token) html = `<div class="notice">Чтобы сохранять изменения и загружать фото, подключите GitHub: кнопка с шестерёнкой вверху.</div>` + html;
+  if (sec === "hotel") html += `<div class="plain">${HOTEL_F.map(f => field(data.contact, f)).join("")}</div>`;
+  else {
+    const list = data[S.list];
+    const order = S.list === "places" ? CATS.flatMap(([c]) => list.map((p, i) => [p, i]).filter(([p]) => (p.cat || "beach") === c)) : list.map((p, i) => [p, i]);
+    let lastCat = null;
+    html += order.map(([o, i]) => {
+      const head = S.list === "places" && o.cat !== lastCat ? (lastCat = o.cat, `<h2 style="font-size:17px;margin:18px 0 8px">${CATS.find(c => c[0] === o.cat)?.[1] || ""}</h2>`) : "";
+      const th = o.img || o.photo || (o.g && o.g[0]);
+      const sub = label(S.list === "places" ? o.d : o.sub);
+      return `${head}<details class="card" data-i="${i}"><summary>${th ? `<img class="th" src="${esc(src(th))}" alt="">` : `<span class="th" style="color:${o.c || "var(--ink)"}">${ic(o.icon || "pin")}</span>`}
+        <b>${esc(label(o.title || o.name) || "Без названия")}<small>${esc(sub)}</small></b>
+        <span class="tools"><button type="button" data-act="up" data-i="${i}" aria-label="Выше"><svg viewBox="0 0 256 256"><path d="M216.49,168.49a12,12,0,0,1-17,0L128,97,56.49,168.49a12,12,0,0,1-17-17l80-80a12,12,0,0,1,17,0l80,80A12,12,0,0,1,216.49,168.49Z"/></svg></button><button type="button" data-act="down" data-i="${i}" aria-label="Ниже"><svg viewBox="0 0 256 256"><use href="#i-down"/></svg></button><button type="button" class="del" data-act="del" data-i="${i}" aria-label="Удалить"><svg viewBox="0 0 256 256"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a12,12,0,0,0,0,24h4V208a20,20,0,0,0,20,20H192a20,20,0,0,0,20-20V72h4a12,12,0,0,0,0-24ZM104,40h48v8H104Zm84,164H68V72H188Z"/></svg></button></span>
+        <svg class="chev" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        <div class="fields">${S.f.map(f => field(o, f)).join("")}</div></details>`;
+    }).join("") + `<button class="add" type="button" data-act="add">${PLUS}Добавить</button>`;
+  }
+  $("#main").innerHTML = html;
+  document.querySelectorAll("details.card").forEach((d, i) => { if (open[i]) d.open = true; });
+  status();
+}
+function status(text, cls){
+  const dirty = serialize(data) !== saved;
+  $("#saveBtn").disabled = !dirty || !cfg.token;
+  const m = $("#msg"); m.className = "msg " + (cls || (dirty ? "dirty" : ""));
+  m.textContent = text || (dirty ? (cfg.token ? "Есть несохранённые изменения" : "Есть изменения. Чтобы сохранить, подключите GitHub (шестерёнка)") : "Всё сохранено");
+}
+
+// ---------- editing ----------
+const target = el => { const c = el.closest("details.card"); return sec === "hotel" ? data.contact : data[SECS[sec].list][+c.dataset.i]; };
+document.addEventListener("input", e => {
+  const el = e.target, t = el.dataset.t; if (!t) return;
+  const o = target(el), k = el.dataset.k;
+  if (t === "ml") set(o, k, mlSet(get(o, k), ed, el.value));
+  else if (t === "mlines") { const cur = get(o, k); const obj = cur && !Array.isArray(cur) ? {...cur} : {}; obj[ed] = el.value.split("\n").map(s => s.trim()).filter(Boolean); set(o, k, obj); }
+  else if (t === "text") set(o, k, el.value.trim());
+  else if (t === "num") o[k] = el.value === "" ? undefined : +el.value;
+  else return;
+  refreshHead(el); status();
+});
+document.addEventListener("change", e => {
+  const el = e.target, t = el.dataset.t; if (!t) return;
+  const o = target(el), k = el.dataset.k;
+  if (t === "hours") { const cur = Array.isArray(get(o, k)) ? [...get(o, k)] : [null, null]; cur[+el.dataset.i] = el.value === "" ? null : +el.value; set(o, k, cur[0] == null && cur[1] == null ? undefined : cur); }
+  else if (t === "hour") set(o, k, +el.value);
+  else if (t === "bool") set(o, k, el.checked);
+  else if (t === "sel") { set(o, k, el.value); if (k === "cat") render(); }
+  else if (t === "tag") { const s = new Set(get(o, k) || []); el.checked ? s.add(el.value) : s.delete(el.value); set(o, k, [...s]); }
+  else if (t === "upload") return upload(el, o);
+  else return;
+  status();
+});
+function refreshHead(el){
+  const c = el.closest("details.card"); if (!c) return; const o = target(el);
+  c.querySelector("summary b").firstChild.textContent = label(o.title || o.name) || "Без названия";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,svg.map"); if (!b) return;
+  if (b.dataset.sec) { sec = b.dataset.sec; render(); scrollTo(0, 0); return; }
+  if (b.dataset.ed) { ed = b.dataset.ed; render(); return; }
+  const t = b.dataset.t, act = b.dataset.act;
+  if (t === "icon" || t === "color") { const o = target(b); set(o, b.dataset.k, b.dataset.v); b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); if (t === "icon") { const th = b.closest("details").querySelector("summary span.th"); if (th) th.innerHTML = ic(b.dataset.v); } status(); return; }
+  if (t === "phdel" || t === "phleft") {
+    e.preventDefault(); const o = target(b), k = b.dataset.k, i = +b.dataset.i;
+    if (t === "phdel") { if (!confirm("Убрать это фото?")) return; if (b.dataset.m === "photo") set(o, k, undefined); else { const a = [...get(o, k)]; a.splice(i, 1); set(o, k, a); } }
+    else { const a = [...get(o, k)]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; set(o, k, a); }
+    render(); return;
+  }
+  if (b.matches("svg.map")) {
+    const o = target(b), pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(b.getScreenCTM().inverse());
+    const x = Math.round(pt.x * 10) / 10, y = Math.round(pt.y * 10) / 10;
+    o.xy = [x, y]; o.km = Math.round(Math.hypot(x - HOTEL[0], y - HOTEL[1]) * KM_PER_UNIT * 10) / 10;
+    render(); return;
+  }
+  if (act) {
+    e.preventDefault(); const S = SECS[sec], list = data[S.list], i = +b.dataset.i;
+    if (act === "add") { const n = S.blank(); if (S.list === "places" && list.length) n.cat = "beach"; list.push(n); render(); const cards = document.querySelectorAll("details.card"); const last = [...cards].find(c => +c.dataset.i === list.length - 1); if (last) { last.open = true; last.scrollIntoView({block: "center"}); } }
+    else if (act === "del") { if (confirm(`Удалить «${label(list[i].title || list[i].name)}»?`)) { list.splice(i, 1); render(); } }
+    else {
+      // move within the same section (places: within the same category)
+      const same = list.map((p, j) => [p, j]).filter(([p]) => S.list !== "places" || (p.cat || "beach") === (list[i].cat || "beach")).map(([, j]) => j);
+      const pos = same.indexOf(i), j = same[pos + (act === "up" ? -1 : 1)];
+      if (j != null) { [list[i], list[j]] = [list[j], list[i]]; render(); }
+    }
+  }
+});
+
+// ---------- photos ----------
+async function resize(file, max = 1400){
+  const bmp = await createImageBitmap(file, {imageOrientation: "from-image"});
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; cv.getContext("2d").drawImage(bmp, 0, 0, w, h);
+  return new Promise(r => cv.toBlob(r, "image/jpeg", .82));
+}
+async function upload(input, o){
+  if (!cfg.token) { alert("Сначала подключите GitHub (шестерёнка вверху)."); input.value = ""; return; }
+  const k = input.dataset.k, many = input.dataset.m === "photos", files = [...input.files];
+  for (const file of files) {
+    const box = input.closest(".photos"), ph = document.createElement("div");
+    ph.className = "ph busy"; ph.innerHTML = `<img src="${URL.createObjectURL(file)}" alt="">`; box.insertBefore(ph, input.closest(".add-ph"));
+    try {
+      status("Загружаю фото…");
+      const blob = await resize(file), path = `assets/u/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}.jpg`;
+      await put(path, new Uint8Array(await blob.arrayBuffer()), "Admin: add photo");
+      blobs[path] = URL.createObjectURL(blob);
+      if (many) set(o, k, [...(get(o, k) || []), path]); else set(o, k, path);
+    } catch (err) { alert("Не получилось загрузить фото: " + err.message); }
+  }
+  render();
+}
+
+// ---------- save ----------
+$("#saveBtn").addEventListener("click", async () => {
+  const btn = $("#saveBtn"); btn.disabled = true; status("Сохраняю…");
+  try {
+    const text = serialize(data);
+    await put("content.js", new TextEncoder().encode(text), "Admin: update guide content");
+    saved = text; status("Сохранено. На сайте изменения появятся через 1–2 минуты.", "ok");
+  } catch (e) {
+    status(e.status === 401 || e.status === 403 ? "Ключ GitHub не подходит или без прав на запись. Проверьте его в настройках." : "Не сохранилось: " + e.message, "err");
+    btn.disabled = false;
+  }
+});
+addEventListener("beforeunload", e => { if (data && serialize(data) !== saved) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---------- settings ----------
+$("#setBtn").addEventListener("click", () => { $("#tok").value = cfg.token || ""; $("#repo").value = cfg.repo; $("#branch").value = cfg.branch; $("#setDlg").showModal(); });
+$("#setDlg").addEventListener("close", () => {
+  const v = $("#setDlg").returnValue;
+  if (v === "forget") { delete cfg.token; }
+  else if (v === "ok") { cfg.token = $("#tok").value.trim() || undefined; cfg.repo = $("#repo").value.trim() || "Danuk20/alicia-guide"; cfg.branch = $("#branch").value.trim() || "main"; }
+  else return;
+  saveCfg(); if (serialize(data) === saved) load(); else render();
+});
+
+// Icons and the island outline come from the guide itself, so both stay in step
+fetch("./?sprite=" + Date.now(), {cache: "no-store"}).then(r => r.text()).then(t => {
+  const m = t.match(/<svg width="0"[\s\S]*?<\/svg>/); if (!m) return;
+  $("#sprite").innerHTML = m[0];
+  ICONS = [...m[0].matchAll(/<symbol id="i-([a-z]+)"/g)].map(x => x[1]).filter(n => !["chev","go","copy","check","x","down","both","to","globe","wa"].includes(n));
+  if (data) render();
+}).finally(load);
+</script>
+</body>
+</html>
