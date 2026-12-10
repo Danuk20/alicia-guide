@@ -324,12 +324,12 @@ window.CONTENT = {
      "es": "Alquilar una moto"
     },
     "msg": {
-     "en": "Hello! We'd like to rent a motorbike. Starting from: ",
-     "ru": "Здравствуйте! Хотели бы арендовать мотобайк. С какого числа и времени: ",
-     "zh": "您好！我们想租一辆摩托车。开始时间：",
-     "fr": "Bonjour ! Nous souhaitons louer un scooter. À partir de : ",
-     "it": "Buongiorno! Vorremmo noleggiare uno scooter. A partire da: ",
-     "es": "¡Hola! Nos gustaría alquilar una moto. A partir de: "
+     "en": "Hello! We'd like to rent a motorbike.",
+     "ru": "Здравствуйте! Хотели бы арендовать мотобайк.",
+     "zh": "您好！我们想租一辆摩托车。",
+     "fr": "Bonjour ! Nous souhaitons louer un scooter.",
+     "it": "Buongiorno! Vorremmo noleggiare uno scooter.",
+     "es": "¡Hola! Nos gustaría alquilar una moto."
     }
    }
   },
