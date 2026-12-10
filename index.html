@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/logo-240.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-long-beach-1000.jpg" imagesrcset="assets/hero-long-beach-1000.jpg 1000w, assets/hero-long-beach.jpg 1920w" imagesizes="100vw" fetchpriority="high">
 <style>
 :root{
@@ -28,11 +28,11 @@
   --wa:#1FAF57;
   --r:14px;
   --ease:cubic-bezier(.23,1,.32,1);
-  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --font:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scrollbar-color:#C7C8D1 transparent}
-body{font-family:var(--font);font-feature-settings:"cv11","ss01";letter-spacing:-.011em;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);letter-spacing:-.005em;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:rgba(226,169,59,.35);color:var(--ink)}
@@ -44,7 +44,7 @@ svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 .hero-media{position:absolute;inset:0 0 -2px;overflow:hidden}
 .hero img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.06);animation:settle 1.6s var(--ease) forwards}
 @keyframes settle{to{transform:none}}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,.16) 0%,rgba(10,18,40,0) 20%,rgba(255,255,255,0) 50%,rgba(255,255,255,.22) 62%,rgba(255,255,255,.62) 76%,rgba(255,255,255,.9) 86%,#fff 95%)}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,.16) 0%,rgba(10,18,40,0) 20%,rgba(255,255,255,0) 46%,rgba(255,255,255,.24) 58%,rgba(255,255,255,.66) 70%,rgba(255,255,255,.92) 80%,#fff 90%)}
 .hero-top{position:absolute;z-index:30;top:calc(12px + env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:flex-end}
 .lang{position:relative}
 .lang-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 10px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:15px;font-weight:500;color:var(--ink);transition:transform .16s var(--ease)}
@@ -61,13 +61,13 @@ svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 .lang-menu svg.i{width:18px;height:18px;margin-left:auto;color:var(--ink);opacity:0}
 .lang-menu [aria-checked="true"]{font-weight:500}
 .lang-menu [aria-checked="true"] svg.i{opacity:1}
-.hero-title{position:absolute;z-index:2;left:20px;right:20px;bottom:6px;color:var(--ink);display:flex;align-items:flex-end;gap:14px}
+.hero-title{position:absolute;z-index:2;left:20px;right:20px;bottom:30px;color:var(--ink);display:flex;align-items:flex-end;gap:14px}
 .hero-title img{width:64px;height:64px;flex:none}
 .hero-title h1{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
 .hero-title p{font-size:16px;color:var(--ink-2);margin-top:4px}
 
 /* ---------- Sheet ---------- */
-.sheet{position:relative;z-index:3;overflow-x:clip;background:var(--bg);padding:6px 0 calc(88px + env(safe-area-inset-bottom))}
+.sheet{position:relative;z-index:3;overflow-x:clip;margin-top:-22px;background:var(--bg);padding:0 0 calc(88px + env(safe-area-inset-bottom))}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .seg-bar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 4px;padding-top:calc(12px + env(safe-area-inset-top))}
 .seg-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,1) 0%,rgba(255,255,255,0.987) 8.1%,rgba(255,255,255,0.951) 15.5%,rgba(255,255,255,0.896) 22.5%,rgba(255,255,255,0.825) 29%,rgba(255,255,255,0.741) 35.3%,rgba(255,255,255,0.648) 41.2%,rgba(255,255,255,0.55) 47.1%,rgba(255,255,255,0.45) 52.9%,rgba(255,255,255,0.352) 58.8%,rgba(255,255,255,0.259) 64.7%,rgba(255,255,255,0.175) 71%,rgba(255,255,255,0.104) 77.5%,rgba(255,255,255,0.049) 84.5%,rgba(255,255,255,0.013) 91.9%,rgba(255,255,255,0) 100%);opacity:0;transition:opacity .2s}
@@ -99,7 +99,7 @@ a.row:active,summary.row:active{background:var(--press)}
 .body b{display:block;font-size:17px;font-weight:500;line-height:1.25}
 .body span{display:block;font-size:15px;color:var(--ink-2);line-height:1.35;margin-top:2px}
 .trail{flex:none;display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:16px}
-.trail .big{font-size:17px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.trail .big{font-size:17px;font-weight:500;color:var(--ink)}
 .chev{width:16px;height:16px;color:#9EA1B3;transition:transform .25s var(--ease)}
 .ext{width:18px;height:18px;color:#9EA1B3}
 .status{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;padding:4px 10px;border-radius:999px;white-space:nowrap}
@@ -131,7 +131,7 @@ a.row:active,summary.row:active{background:var(--press)}
 .wifi::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .wifi .lbl{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wifi .lbl svg.i{width:17px;height:17px;color:var(--gold)}
-.wifi .pw{color:#fff;display:block;font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums;margin-top:2px}
+.wifi .pw{color:#fff;display:block;font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.15;margin-top:2px}
 .wifi .copy{height:42px;padding:0 14px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .wifi .copy span{display:inline!important}
 .wifi .copy:not(.done):not(.fail){width:auto!important;padding:0 14px!important}
@@ -288,7 +288,7 @@ footer .credit a{text-decoration:underline;text-underline-offset:2px}
 
 @media (min-width:760px){
   .hero{height:min(56vh,560px)}
-  .hero-title{left:max(24px,calc(50% - 344px));bottom:10px}
+  .hero-title{left:max(24px,calc(50% - 344px));bottom:34px}
   .hero-title h1{font-size:44px}
   .hero-title img{width:80px;height:80px}
   .wrap{padding:0 24px}
