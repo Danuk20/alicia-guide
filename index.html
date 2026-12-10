@@ -40,11 +40,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;height:clamp(300px,46svh,520px);background:#6E8AA3}
-.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero{position:relative;height:clamp(340px,50svh,560px);background:var(--bg)}
+.hero-media{position:absolute;inset:0 0 -2px;overflow:hidden}
 .hero img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.06);animation:settle 1.6s var(--ease) forwards}
 @keyframes settle{to{transform:none}}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,.12) 0%,rgba(10,18,40,0) 22%,rgba(10,18,40,0) 45%,rgba(10,18,40,.62) 100%)}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,40,.16) 0%,rgba(10,18,40,0) 20%,rgba(255,255,255,0) 50%,rgba(255,255,255,.22) 62%,rgba(255,255,255,.62) 76%,rgba(255,255,255,.9) 86%,#fff 95%)}
 .hero-top{position:absolute;z-index:30;top:calc(12px + env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:flex-end}
 .lang{position:relative}
 .lang-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 10px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 2px 10px rgba(0,0,0,.18);font-size:15px;font-weight:500;color:var(--ink);transition:transform .16s var(--ease)}
@@ -61,18 +61,17 @@ svg.i{width:22px;height:22px;flex:none;fill:currentColor}
 .lang-menu svg.i{width:18px;height:18px;margin-left:auto;color:var(--ink);opacity:0}
 .lang-menu [aria-checked="true"]{font-weight:500}
 .lang-menu [aria-checked="true"] svg.i{opacity:1}
-.hero-title{position:absolute;z-index:2;left:20px;right:20px;bottom:44px;color:#fff;display:flex;align-items:flex-end;gap:14px}
-.hero-title img{width:64px;height:64px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.hero-title{position:absolute;z-index:2;left:20px;right:20px;bottom:6px;color:var(--ink);display:flex;align-items:flex-end;gap:14px}
+.hero-title img{width:64px;height:64px;flex:none}
 .hero-title h1{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
-.hero-title p{font-size:16px;opacity:.92;margin-top:4px}
+.hero-title p{font-size:16px;color:var(--ink-2);margin-top:4px}
 
 /* ---------- Sheet ---------- */
-.sheet{position:relative;z-index:3;overflow-x:clip;margin-top:-24px;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 0 calc(88px + env(safe-area-inset-bottom))}
+.sheet{position:relative;z-index:3;overflow-x:clip;background:var(--bg);padding:6px 0 calc(88px + env(safe-area-inset-bottom))}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-.seg-bar{position:sticky;top:0;z-index:10;background:var(--bg);border-radius:24px 24px 0 0;padding:12px 0 4px;padding-top:calc(12px + env(safe-area-inset-top))}
+.seg-bar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 4px;padding-top:calc(12px + env(safe-area-inset-top))}
 .seg-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,1) 0%,rgba(255,255,255,0.987) 8.1%,rgba(255,255,255,0.951) 15.5%,rgba(255,255,255,0.896) 22.5%,rgba(255,255,255,0.825) 29%,rgba(255,255,255,0.741) 35.3%,rgba(255,255,255,0.648) 41.2%,rgba(255,255,255,0.55) 47.1%,rgba(255,255,255,0.45) 52.9%,rgba(255,255,255,0.352) 58.8%,rgba(255,255,255,0.259) 64.7%,rgba(255,255,255,0.175) 71%,rgba(255,255,255,0.104) 77.5%,rgba(255,255,255,0.049) 84.5%,rgba(255,255,255,0.013) 91.9%,rgba(255,255,255,0) 100%);opacity:0;transition:opacity .2s}
 .seg-bar.stuck::after{opacity:1}
-.seg-bar.stuck{border-radius:0}
 .fade-b{position:fixed;z-index:15;left:0;right:0;bottom:0;height:calc(36px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(to top,rgba(255,255,255,1) 0%,rgba(255,255,255,0.987) 8.1%,rgba(255,255,255,0.951) 15.5%,rgba(255,255,255,0.896) 22.5%,rgba(255,255,255,0.825) 29%,rgba(255,255,255,0.741) 35.3%,rgba(255,255,255,0.648) 41.2%,rgba(255,255,255,0.55) 47.1%,rgba(255,255,255,0.45) 52.9%,rgba(255,255,255,0.352) 58.8%,rgba(255,255,255,0.259) 64.7%,rgba(255,255,255,0.175) 71%,rgba(255,255,255,0.104) 77.5%,rgba(255,255,255,0.049) 84.5%,rgba(255,255,255,0.013) 91.9%,rgba(255,255,255,0) 100%)}
 .sheet{touch-action:pan-y}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#EEEEF3;border-radius:12px;padding:3px}
@@ -111,6 +110,12 @@ a.row:active,summary.row:active{background:var(--press)}
 .body .route b{display:inline;font-size:15px;font-weight:500;line-height:1.3}
 .route svg.i{width:15px;height:15px;color:var(--ink-2)}
 .sub2{display:block;font-style:normal;color:var(--ink);margin-top:2px}
+.tl{position:relative;height:4px;max-width:220px;margin:10px 0 17px;border-radius:2px;background:#E2E3EA}
+.body .tl span{position:absolute;top:0;display:block;margin:0;height:100%}
+.tl .o{border-radius:2px;background:#EBCB8B}
+.body .tl .h{top:8px;height:auto;transform:translateX(-50%);font-size:11px;line-height:1;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tl.is-open .o{background:var(--gold)}
+.body .tl .now{top:-4px;height:12px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);box-shadow:0 0 0 2px var(--group)}
 .st{font-style:normal;font-weight:500}.st.open{color:var(--green)}.st.closed{color:var(--amber)}.st.idle{color:var(--ink-2);font-weight:500}
 
 .copy{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:14px;font-weight:500;box-shadow:0 0 0 1px var(--sep) inset;transition:transform .16s var(--ease),background-color .2s,color .2s}
@@ -120,20 +125,16 @@ a.row:active,summary.row:active{background:var(--press)}
 @media (max-width:420px){.copy:not(.done):not(.fail) span{display:none}.copy:not(.done):not(.fail){width:40px;padding:0;justify-content:center}}
 .copy.done{background:var(--green);color:#fff;box-shadow:none}
 
-/* Wi-Fi card: the one navy + gold moment, taken from the printed room card */
-.wifi{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:12px;padding:18px 18px 18px 20px;border-radius:var(--r);background:var(--ink);color:#fff;overflow:hidden}
-.wifi .lbl{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#fff}
-.wifi .lbl svg.i{width:20px;height:20px;color:var(--gold)}
-.wifi .net{margin-top:2px;font-size:15px;color:rgba(255,255,255,.72)}
-.wifi .copy{margin-top:14px}
-.wifi .waves{position:absolute;right:0;bottom:0;width:min(52%,210px);height:auto;aspect-ratio:1;pointer-events:none;fill:var(--gold);stroke:var(--gold);stroke-width:16;stroke-linecap:round}
-.wifi .waves path{fill:none}
-.wifi > :not(.waves){position:relative;z-index:1}
-.wifi .pwl{display:block;margin-top:12px;font-size:13px;color:rgba(255,255,255,.66)}
-.wifi .pw{color:#fff;display:block;font-size:30px;font-weight:600;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums;margin-top:2px}
-.wifi .copy{height:44px;padding:0 16px;background:#fff;box-shadow:none}
+/* Wi-Fi card: compact, navy over the real Long Set shoreline */
+.wifi{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:12px;padding:14px 14px 14px 16px;border-radius:var(--r);color:#fff;overflow:hidden;isolation:isolate;
+  background:linear-gradient(100deg,rgba(18,27,64,.96) 0%,rgba(18,27,64,.86) 46%,rgba(18,27,64,.42) 100%),url(assets/place-long-set.jpg) 50% 58%/cover #1B2452}
+.wifi::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.wifi .lbl{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wifi .lbl svg.i{width:17px;height:17px;color:var(--gold)}
+.wifi .pw{color:#fff;display:block;font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.15;font-variant-numeric:tabular-nums;margin-top:2px}
+.wifi .copy{height:42px;padding:0 14px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .wifi .copy span{display:inline!important}
-.wifi .copy:not(.done):not(.fail){width:auto!important;padding:0 16px!important}
+.wifi .copy:not(.done):not(.fail){width:auto!important;padding:0 14px!important}
 .wifi .copy.done{background:var(--gold);color:#3D2A00}
 
 /* Island reel: real photos of the places, swipe sideways */
@@ -287,18 +288,17 @@ footer .credit a{text-decoration:underline;text-underline-offset:2px}
 
 @media (min-width:760px){
   .hero{height:min(56vh,560px)}
-  .hero-title{left:max(24px,calc(50% - 344px));bottom:56px}
+  .hero-title{left:max(24px,calc(50% - 344px));bottom:10px}
   .hero-title h1{font-size:44px}
   .hero-title img{width:80px;height:80px}
   .wrap{padding:0 24px}
-  .sheet{margin-top:-32px;border-radius:28px 28px 0 0}
 }
 /* ---------- Motion ---------- */
 /* Arrival: photo settles, title sharpens, the sheet rises over the sea, WhatsApp slides up */
 .hero-title{animation:titleIn .9s var(--ease) .15s both}
 @keyframes titleIn{from{opacity:0;translate:0 14px;filter:blur(6px)}}
 .sheet{animation:sheetIn .8s var(--ease) .1s both}
-@keyframes sheetIn{from{translate:0 56px}}
+@keyframes sheetIn{from{translate:0 24px;opacity:0}}
 .bar{animation:barIn .6s var(--ease) .55s both}
 @keyframes barIn{from{transform:translateY(calc(100% + 24px))}}
 .lang{animation:fadeIn .6s ease .4s both}
@@ -529,6 +529,9 @@ function nowMins(){ const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Phno
   return (+p.find(x=>x.type==="hour").value%24)*60 + +p.find(x=>x.type==="minute").value; }
 const isOpen = ([a,b]) => { const m=nowMins(); return a<b ? m>=a*60&&m<b*60 : m>=a*60||m<b*60; };
 const stInline = (h, idle) => { const o=isOpen(h); const txt = !o && idle ? L(idle) : T(o?"openUntil":"opensAt"); return `<em class="st ${o?"open":idle?"idle":"closed"}" data-hi="${h}"${idle?` data-idle="${esc(JSON.stringify(idle))}"`:""}>${txt.replace("{t}",fmtH(o?h[1]:h[0]))}</em>`; };
+// Day strip: the open hours on a 24h line, with a tick at the current Cambodia time
+const tl = h => { const [a,b]=h, pc=x=>(x/24*100).toFixed(2)+"%", segs=a<b?[[a,b]]:[[a,24],[0,b]];
+  return `<div class="tl${isOpen(h)?" is-open":""}" data-tl="${h}" aria-hidden="true">${segs.map(([x,y])=>`<span class="o" style="left:${pc(x)};width:${pc(y-x)}"></span>`).join("")}${[a,b].map(x=>`<span class="h" style="left:${pc(x)}">${x}</span>`).join("")}<span class="now" style="left:${(nowMins()/1440*100).toFixed(2)}%"></span></div>`; };
 const waLink = msg => `https://wa.me/${C.wa}?text=${encodeURIComponent(msg)}`;
 const askBtn = (label, msg) => `<a class="ask" href="${waLink(msg)}" target="_blank" rel="noopener">${ic("wa")}${esc(label)}${ic("go","i go")}</a>`;
 const hoursLi = h => `<li>${T("hours")}: ${range(h)}</li>`;
@@ -544,7 +547,7 @@ function renderStatic(){
 function renderEssentials(){
   $("#essentials").innerHTML = `
     <details class="item"><summary class="row">${tile("bell","#1B2452")}
-      <div class="body"><b>${T("reception")}</b><span>${stInline(C.reception)}</span></div>
+      <div class="body"><b>${T("reception")}</b><span>${stInline(C.reception)}</span>${tl(C.reception)}</div>
       <div class="trail">${ic("down","i chev")}</div></summary>
       <div class="more"><ul>${hoursLi(C.reception)}<li>${esc(T("receptionSub"))}</li></ul>
       ${askBtn(T("askReception"), L(C.receptionMsg))}
@@ -552,9 +555,8 @@ function renderEssentials(){
     <div class="row">${tile("door","#B07A12")}
       <div class="body"><b>${T("checkout")}</b><span>${T("checkoutSub")}</span></div>
       <div class="trail"><span class="big">${fmtH(C.checkout)}</span></div></div>`;
-  $("#wifiCard").innerHTML = `<div class="wifi"><svg class="waves" viewBox="0 0 200 200" aria-hidden="true"><path d="M130 176A46 46 0 0 1 176 130" opacity=".6"/><path d="M88 176A88 88 0 0 1 176 88" opacity=".36"/><path d="M46 176A130 130 0 0 1 176 46" opacity=".2"/><circle cx="176" cy="176" r="12" opacity=".75"/></svg>
-      <div class="lbl">${ic("wifi")}${T("wifi")}</div><div class="net">${T("net")}: ${esc(C.wifiName)}</div>
-      <div><small class="pwl">${T("pass")}</small><strong class="pw" id="pw">${esc(C.wifiPass)}</strong></div>
+  $("#wifiCard").innerHTML = `<div class="wifi">
+      <div><div class="lbl">${ic("wifi")}${T("wifi")} · ${esc(C.wifiName)}</div><strong class="pw" id="pw" aria-label="${T("pass")}: ${esc(C.wifiPass)}">${esc(C.wifiPass)}</strong></div>
       <button class="copy" data-copy="${esc(C.wifiPass)}" aria-label="${T("copy")} ${T("pass").toLowerCase()}">${ic("copy")}<span>${T("copy")}</span></button></div>`;
 }
 function renderServices(){
@@ -565,7 +567,7 @@ function renderServices(){
     const sub = [s.hours && stInline(s.hours, s.idle), ...parts].filter(Boolean).join(" · ") + (s.route ? `<i class="route" aria-label="${esc(L(s.route.from))} ${s.route.both?"⇄":"→"} ${esc(L(s.route.to))}"><b>${place(L(s.route.from))}</b>${ic(s.route.both?"both":"to","i")}<b>${esc(L(s.route.to))}</b></i>` : `<i class="sub2">${place(L(s.sub))}</i>`);
     const map = s.map ? `<a class="maplink" href="${s.map.url}" target="_blank" rel="noopener">${ic("pin")}${esc(L(s.map.name))}${ic("go","i go")}</a>` : "";
     return `<details class="item"><summary class="row">${tile(s.icon,s.c)}
-      <div class="body"><b>${esc(L(s.title))}</b><span>${sub}</span></div>
+      <div class="body"><b>${esc(L(s.title))}</b><span>${sub}</span>${s.hours?tl(s.hours):""}</div>
       <div class="trail">${trail}${ic("down","i chev")}</div></summary>
       <div class="more">${s.photo?`<img class="more-photo" src="${s.photo}" alt="${esc(L(s.map?s.map.name:s.title))}" width="900" height="674" loading="lazy" decoding="async">`:""}<ul>${s.hours?hoursLi(s.hours):""}${L(s.pts).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${s.ask?askBtn(L(s.ask.label),L(s.ask.msg)):""}${map}</div></details>`;
   }).join("");
@@ -724,6 +726,7 @@ document.documentElement.classList.add("boot");
 renderAll(); setTab(tab,false);
 setTimeout(() => document.documentElement.classList.remove("boot"), 1000);
 setInterval(() => {
+  document.querySelectorAll("[data-tl]").forEach(el => { el.outerHTML = tl(el.dataset.tl.split(",").map(Number)); });
   document.querySelectorAll("[data-hi]").forEach(el => { el.outerHTML = stInline(el.dataset.hi.split(",").map(Number), el.dataset.idle && JSON.parse(el.dataset.idle)); });
 }, 30000);
 </script>
