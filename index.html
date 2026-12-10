@@ -102,9 +102,6 @@ a.row:active,summary.row:active{background:var(--press)}
 .trail .big{font-size:17px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
 .chev{width:16px;height:16px;color:#9EA1B3;transition:transform .25s var(--ease)}
 .ext{width:18px;height:18px;color:#9EA1B3}
-.mmw{position:relative;display:block}
-.ext-b{position:absolute;right:-5px;top:-5px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ink);box-shadow:0 1px 4px rgba(10,18,40,.18)}
-.ext-b svg.i{width:13px;height:13px}
 .status{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .status svg.i{width:12px;height:12px;stroke-width:3}
 .status.open{color:var(--green);background:var(--green-bg)}
@@ -163,11 +160,13 @@ a.row:active .mm{transform:scale(.97)}
 .mm{transition:transform .16s var(--ease)}
 .tag.dist{background:#fff}
 summary.row:active .mm{transform:scale(.97)}
-.place .ext-b{transition:transform .32s var(--ease)}
-.place .ext-b .chev{width:13px;height:13px;color:var(--ink)}
-.place .trail .mm{transition:transform .32s var(--ease),opacity .2s ease}
-.place[open] .trail .mm{opacity:0;transform:scale(.6)}
-.place[open] .ext-b{transform:translate(-33px,33px)}
+.place > .row{align-items:flex-start;gap:14px;padding:12px 14px}
+.place > .row .mm{width:64px;height:64px;border-radius:13px}
+.place > .row .trail{align-self:center}
+.place .body span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.place[open] .body span{display:block}
+.place .tags{margin-top:8px}
+.item.place + .item.place > .row::before{left:92px}
 .place{scroll-margin-top:64px}
 .more.pm{padding:2px 14px 16px}
 .gal{position:relative;margin:2px 0 14px}
@@ -610,9 +609,9 @@ function renderPlaces(){
     ${filter==="all" ? `<h2>${T(cat)}</h2>` : `<div style="height:14px"></div>`}
     <div class="list">${PLACES.filter(p=>p.cat===cat).map(p => {
       const tags = (p.xy ? distTag(p) : "") + (p.where ? `<span class="tag">${ic("pin")}${esc(L(p.where))}</span>` : "") + (p.tags||[]).filter(t=>t!=="top").map(t => `<span class="tag">${ic(t)}${T(t)}</span>`).join("");
-      return `<details class="item place" id="${placeId(p)}"><summary class="row">${p.img ? `<img class="thumb" src="${p.img}" alt="" width="44" height="44" loading="lazy" decoding="async">` : tile(p.icon,CAT_COLOR[cat])}
+      return `<details class="item place" id="${placeId(p)}"><summary class="row">${p.xy ? miniMap(p) : tile(p.icon,CAT_COLOR[cat])}
         <div class="body"><b>${esc(L(p.name))}</b>${p.d?`<span>${esc(L(p.d))}</span>`:""}${tags?`<div class="tags">${tags}</div>`:""}</div>
-        <div class="trail">${p.xy ? `<span class="mmw">${miniMap(p)}<span class="ext-b">${ic("down","i chev")}</span></span>` : ic("down","i chev")}</div></summary>${placeMore(p)}</details>`;
+        <div class="trail">${ic("down","i chev")}</div></summary>${placeMore(p)}</details>`;
     }).join("")}</div>`).join("");
 }
 function openPlace(id){
