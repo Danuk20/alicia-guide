@@ -466,10 +466,6 @@ window.CONTENT = {
  "places": [
   {
    "side": "e",
-   "g": [
-    "assets/g/coconut-beach-1.webp",
-    "assets/g/coconut-beach-2.webp"
-   ],
    "how": "walk",
    "route": 1,
    "f": {
@@ -579,47 +575,36 @@ window.CONTENT = {
   },
   {
    "side": "nw",
-   "g": [
-    "assets/g/lonely-beach-1.webp",
-    "assets/g/lonely-beach-2.webp",
-    "assets/g/lonely-beach-3.webp"
-   ],
    "f": {
     "en": [
      "The farthest place on this list, at the north-west tip of the island",
      "On dark, moonless nights you can see glowing plankton in the water",
-     "It's far, but you can get there by bike: rent one at the resort",
-     "The road to the beach is in bad shape right now"
+     "It's far, but you can get there by bike: rent one at the resort"
     ],
     "ru": [
      "Самое дальнее место в списке — северо-западная оконечность острова",
      "В тёмные безлунные ночи в воде светится планктон",
-     "Далеко, но доехать можно на байке: его можно арендовать в отеле",
-     "Дорога до пляжа сейчас в плохом состоянии"
+     "Далеко, но доехать можно на байке: его можно арендовать в отеле"
     ],
     "zh": [
      "清单上最远的地方，位于岛屿西北端",
      "在没有月亮的夜晚，可以看到海水中发光的浮游生物",
-     "路途较远，但可以骑摩托车前往，酒店提供租车",
-     "目前通往海滩的道路状况较差"
+     "路途较远，但可以骑摩托车前往，酒店提供租车"
     ],
     "fr": [
      "Le lieu le plus éloigné de la liste, à la pointe nord-ouest de l'île",
      "Les nuits sans lune, on voit le plancton luminescent dans l'eau",
-     "C'est loin, mais on y va à moto : location possible à l'hôtel",
-     "La route jusqu'à la plage est actuellement en mauvais état"
+     "C'est loin, mais on y va à moto : location possible à l'hôtel"
     ],
     "it": [
      "Il luogo più lontano della lista, sulla punta nord-occidentale dell'isola",
      "Nelle notti senza luna si vede il plancton luminoso nell'acqua",
-     "È lontano, ma ci si arriva in scooter: noleggiabile in hotel",
-     "La strada per la spiaggia al momento è in cattive condizioni"
+     "È lontano, ma ci si arriva in scooter: noleggiabile in hotel"
     ],
     "es": [
      "El lugar más lejano de la lista, en el extremo noroeste de la isla",
      "En las noches oscuras sin luna se ve el plancton luminoso en el agua",
-     "Está lejos, pero se puede llegar en moto: se alquila en el hotel",
-     "El camino hasta la playa ahora está en mal estado"
+     "Está lejos, pero se puede llegar en moto: se alquila en el hotel"
     ]
    },
    "xy": [
