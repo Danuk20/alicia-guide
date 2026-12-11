@@ -276,12 +276,12 @@ window.CONTENT = {
     "es": "Alquiler de moto"
    },
    "sub": {
-    "en": "Honda Airblade",
-    "ru": "Honda Airblade",
-    "zh": "本田 Airblade",
-    "fr": "Honda Airblade",
-    "it": "Honda Airblade",
-    "es": "Honda Airblade"
+    "en": "Honda Airblade or Honda Vision",
+    "ru": "Honda Airblade или Honda Vision",
+    "zh": "本田 Airblade 或本田 Vision",
+    "fr": "Honda Airblade ou Honda Vision",
+    "it": "Honda Airblade o Honda Vision",
+    "es": "Honda Airblade o Honda Vision"
    },
    "pts": {
     "en": [
