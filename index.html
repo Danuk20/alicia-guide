@@ -629,7 +629,7 @@ const isLate = () => { const m = nowMins(); return m >= 19*60 || m < 5*60; };
 const lateNote = p => `<i class="late" data-late${isLate()?"":" hidden"}>${ic("moon","i")}${esc(L(p.late))}</i>`;
 const distTag = p => p.km > 0.6 ? `<span>${ic("pin")}${T("dist").replace("{d}", fmtKm(p.km))}</span>` : `<span>${ic("walk")}${T("walk")}</span>`;
 function renderReel(){
-  $("#reel").innerHTML = PLACES.filter(p => p.img).map(p => `<a class="card" href="#${placeId(p)}" aria-label="${esc(L(p.name))}, ${T("details")}">
+  $("#reel").innerHTML = PLACES.filter(p => p.img && p.reel).map(p => `<a class="card" href="#${placeId(p)}" aria-label="${esc(L(p.name))}, ${T("details")}">
     ${pic(p.img, `alt="" width="640" height="800"`)}<div><b>${esc(L(p.name))}</b><span>${T("details")}${ic("down")}</span></div></a>`).join("");
 }
 // Compact rows share one inset group; a place with a photo gets a card of its own

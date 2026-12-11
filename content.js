@@ -518,7 +518,8 @@ window.CONTENT = {
     "fr": "Une plage paisible près de l'hôtel — le meilleur endroit pour admirer le lever du soleil",
     "it": "Una spiaggia tranquilla vicino al resort — il posto migliore per guardare l'alba",
     "es": "Una playa tranquila cerca del hotel — el mejor lugar para ver el amanecer"
-   }
+   },
+   "reel": true
   },
   {
    "side": "se",
@@ -576,7 +577,8 @@ window.CONTENT = {
     "fr": "De nombreux restaurants, boutiques et activités — et des spectacles de feu ont lieu sur la plage",
     "it": "Tanti ristoranti, negozi e attività — e sulla spiaggia si tengono spettacoli con il fuoco",
     "es": "Muchos restaurantes, tiendas y actividades — y en la misma playa hay espectáculos de fuego"
-   }
+   },
+   "reel": true
   },
   {
    "side": "nw",
@@ -706,6 +708,65 @@ window.CONTENT = {
    }
   },
   {
+   "side": "w",
+   "g": [
+    "assets/g/sok-san-1.webp",
+    "assets/g/sok-san-2.webp"
+   ],
+   "f": {
+    "en": [
+     "The waterfall is in the jungle near the village",
+     "Wear proper shoes for the path to the waterfall"
+    ],
+    "ru": [
+     "Водопад — в джунглях рядом с деревней",
+     "Для тропы к водопаду нужна удобная обувь"
+    ],
+    "zh": [
+     "瀑布位于村庄附近的丛林中",
+     "前往瀑布的小路请穿合适的鞋"
+    ],
+    "fr": [
+     "La cascade se trouve dans la jungle près du village",
+     "Prévoyez de bonnes chaussures pour le sentier de la cascade"
+    ],
+    "it": [
+     "La cascata è nella giungla vicino al villaggio",
+     "Per il sentiero verso la cascata servono scarpe adatte"
+    ],
+    "es": [
+     "La cascada está en la selva cerca del pueblo",
+     "Lleve calzado adecuado para el sendero a la cascada"
+    ]
+   },
+   "xy": [
+    40.3,
+    60
+   ],
+   "km": 9.1,
+   "cat": "village",
+   "icon": "drop",
+   "img": "assets/place-sok-san.webp",
+   "name": {
+    "en": "Sok San Village + waterfall",
+    "ru": "Деревня Sok San и водопад",
+    "zh": "Sok San 村和瀑布",
+    "fr": "Village de Sok San et cascade",
+    "it": "Villaggio di Sok San e cascata",
+    "es": "Pueblo de Sok San y cascada"
+   },
+   "url": "https://maps.app.goo.gl/yRtGTegk3rgQ3CBR8",
+   "d": {
+    "en": "A fishing village on the west coast, at the end of Long Beach",
+    "ru": "Рыбацкая деревня на западном берегу, в конце Long Beach",
+    "zh": "西海岸的渔村，位于 Long Beach 的尽头",
+    "fr": "Un village de pêcheurs sur la côte ouest, au bout de Long Beach",
+    "it": "Un villaggio di pescatori sulla costa ovest, alla fine di Long Beach",
+    "es": "Un pueblo pesquero en la costa oeste, al final de Long Beach"
+   },
+   "reel": true
+  },
+  {
    "side": "e",
    "xy": [
     89.6,
@@ -728,7 +789,8 @@ window.CONTENT = {
     "fr": "Une plage calme sur la côte est, non loin de l'hôtel",
     "it": "Una spiaggia tranquilla sulla costa est, non lontano dal resort",
     "es": "Una playa tranquila en la costa este, no lejos del hotel"
-   }
+   },
+   "reel": true
   },
   {
    "side": "n",
@@ -876,64 +938,6 @@ window.CONTENT = {
     "fr": "Vous pouvez louer des kayaks dans ce restaurant",
     "it": "In questo ristorante si possono noleggiare i kayak",
     "es": "En este restaurante se pueden alquilar kayaks"
-   }
-  },
-  {
-   "side": "w",
-   "g": [
-    "assets/g/sok-san-1.webp",
-    "assets/g/sok-san-2.webp"
-   ],
-   "f": {
-    "en": [
-     "The waterfall is in the jungle near the village",
-     "Wear proper shoes for the path to the waterfall"
-    ],
-    "ru": [
-     "Водопад — в джунглях рядом с деревней",
-     "Для тропы к водопаду нужна удобная обувь"
-    ],
-    "zh": [
-     "瀑布位于村庄附近的丛林中",
-     "前往瀑布的小路请穿合适的鞋"
-    ],
-    "fr": [
-     "La cascade se trouve dans la jungle près du village",
-     "Prévoyez de bonnes chaussures pour le sentier de la cascade"
-    ],
-    "it": [
-     "La cascata è nella giungla vicino al villaggio",
-     "Per il sentiero verso la cascata servono scarpe adatte"
-    ],
-    "es": [
-     "La cascada está en la selva cerca del pueblo",
-     "Lleve calzado adecuado para el sendero a la cascada"
-    ]
-   },
-   "xy": [
-    40.3,
-    60
-   ],
-   "km": 9.1,
-   "cat": "village",
-   "icon": "drop",
-   "img": "assets/place-sok-san.webp",
-   "name": {
-    "en": "Sok San Village + waterfall",
-    "ru": "Деревня Sok San и водопад",
-    "zh": "Sok San 村和瀑布",
-    "fr": "Village de Sok San et cascade",
-    "it": "Villaggio di Sok San e cascata",
-    "es": "Pueblo de Sok San y cascada"
-   },
-   "url": "https://maps.app.goo.gl/yRtGTegk3rgQ3CBR8",
-   "d": {
-    "en": "A fishing village on the west coast, at the end of Long Beach",
-    "ru": "Рыбацкая деревня на западном берегу, в конце Long Beach",
-    "zh": "西海岸的渔村，位于 Long Beach 的尽头",
-    "fr": "Un village de pêcheurs sur la côte ouest, au bout de Long Beach",
-    "it": "Un villaggio di pescatori sulla costa ovest, alla fine di Long Beach",
-    "es": "Un pueblo pesquero en la costa oeste, al final de Long Beach"
    }
   },
   {
