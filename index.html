@@ -552,6 +552,8 @@ const stInline = (h, idle) => { const o=isOpen(h); const txt = !o && idle ? L(id
 const tl = h => { const [a,b]=h, pc=x=>(x/24*100).toFixed(2)+"%", segs=a<b?[[a,b]]:[[a,24],[0,b]];
   return `<div class="tl${isOpen(h)?" is-open":""}" data-tl="${h}" aria-hidden="true">${segs.map(([x,y])=>`<span class="o" style="left:${pc(x)};width:${pc(y-x)}"></span>`).join("")}${[a,b].map(x=>`<span class="h" style="left:${pc(x)}">${x}</span>`).join("")}<span class="now" style="left:${(nowMins()/1440*100).toFixed(2)}%"></span></div>`; };
 const waLink = msg => `https://wa.me/${C.wa}?text=${encodeURIComponent(msg)}`;
+// WhatsApp messages always go in English, whatever language the page is in: the staff read English
+const EN = o => (o && typeof o === "object" ? o.en || L(o) : o);
 const askBtn = (label, msg) => `<a class="ask" href="${waLink(msg)}" target="_blank" rel="noopener">${ic("wa")}${esc(label)}${ic("go","i go")}</a>`;
 const hoursLi = h => `<li>${T("hours")}: ${range(h)}</li>`;
 
@@ -569,7 +571,7 @@ function renderEssentials(){
       <div class="body"><b>${T("reception")}</b><span>${stInline(C.reception)}</span>${tl(C.reception)}</div>
       <div class="trail">${ic("down","i chev")}</div></summary>
       <div class="more"><ul>${hoursLi(C.reception)}<li>${esc(T("receptionSub"))}</li></ul>
-      ${askBtn(T("askReception"), L(C.receptionMsg))}
+      ${askBtn(T("askReception"), EN(C.receptionMsg))}
       <div class="note">${esc(L(NOTE)).replace("{call}",`<a href="https://wa.me/${C.wa}" target="_blank" rel="noopener">${esc(L(CALLW))}</a>`)}</div></div></details>
     <div class="row">${tile("door","#B07A12")}
       <div class="body"><b>${T("checkout")}</b><span>${T("checkoutSub")}</span></div>
@@ -588,7 +590,7 @@ function renderServices(){
     return `<details class="item"><summary class="row">${tile(s.icon,s.c)}
       <div class="body"><b>${esc(L(s.title))}</b><span>${sub}</span>${s.hours?tl(s.hours):""}</div>
       <div class="trail">${trail}${ic("down","i chev")}</div></summary>
-      <div class="more">${s.photo?`${pic(s.photo, `alt="${esc(L(s.map?s.map.name:s.title))}" width="900" height="674"`, "more-photo")}`:""}<ul>${s.hours?hoursLi(s.hours):""}${L(s.pts).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${s.ask?askBtn(L(s.ask.label),L(s.ask.msg)):""}${map}</div></details>`;
+      <div class="more">${s.photo?`${pic(s.photo, `alt="${esc(L(s.map?s.map.name:s.title))}" width="900" height="674"`, "more-photo")}`:""}<ul>${s.hours?hoursLi(s.hours):""}${L(s.pts).map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${s.ask?askBtn(L(s.ask.label),EN(s.ask.msg)):""}${map}</div></details>`;
   }).join("");
 }
 function renderCoconut(){

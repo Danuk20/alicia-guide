@@ -179,7 +179,7 @@ window.CONTENT = {
      "es": "Reservar el traslado"
     },
     "msg": {
-     "en": "Hello! We'd like to book the shuttle. From: … To: … Time: ",
+     "en": "Hello! I'd like to book the shuttle.",
      "ru": "Здравствуйте! Хотели бы заказать трансфер. Откуда: … Куда: … Во сколько: ",
      "zh": "您好！我们想预约接驳车。出发地：… 目的地：… 时间：",
      "fr": "Bonjour ! Nous souhaitons réserver la navette. Départ : … Destination : … Heure : ",
