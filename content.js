@@ -715,6 +715,11 @@ window.CONTENT = {
    "cat": "beach",
    "icon": "temple",
    "name": "Pagoda Beach",
+   "img": "assets/g/pagoda-1.webp",
+   "g": [
+    "assets/g/pagoda-1.webp",
+    "assets/g/pagoda-2.webp"
+   ],
    "url": "https://maps.app.goo.gl/JZ7gLvLj8LDJhoEi6?g_st=ac",
    "d": {
     "en": "A calm beach on the east coast, not far from the resort",
