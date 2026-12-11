@@ -152,7 +152,7 @@ const HOTEL = [102.3,66.2], KM_PER_UNIT = 0.147;
 const COLORS = ["#1B2452","#7A5CC7","#1C8F8A","#2B3A7A","#D9622B","#2F7CC9","#C2582F","#4E7D3A","#B07A12","#C2372F"];
 const CATS = [["beach","Пляжи"],["village","Деревни и природа"],["food","Еда и напитки"]];
 const SIDES = [["","—"],["e","Восточный берег"],["se","Юго-восточный берег"],["s","Юг острова"],["w","Западный берег"],["nw","Северо-запад острова"],["n","Север острова"],["in","В глубине острова, в джунглях"]];
-const HOWS = [["","Только байк"],["walk","Пешком (рядом с отелем)"],["shuttle","Бесплатный трансфер (+ байк)"],["shuttleNear","Трансфер до Long Set (+ байк)"]];
+const HOWS = [["","Байк или тук-тук"],["walk","Пешком (рядом с отелем)"],["shuttle","Бесплатный трансфер (+ байк)"],["shuttleNear","Трансфер до Long Set (+ байк)"]];
 const HOURS = Array.from({length:24},(_,h)=>[h, String(h).padStart(2,"0")+":00"]);
 
 const cfg = (() => { try { return JSON.parse(localStorage.getItem("alicia-admin")||"{}"); } catch(_) { return {}; } })();

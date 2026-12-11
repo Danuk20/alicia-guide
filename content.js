@@ -938,7 +938,6 @@ window.CONTENT = {
   },
   {
    "side": "s",
-   "how": "shuttleNear",
    "g": [
     "assets/g/koh-touch-1.webp",
     "assets/g/koh-touch-2.webp",
