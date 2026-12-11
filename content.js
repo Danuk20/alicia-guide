@@ -1007,25 +1007,13 @@ window.CONTENT = {
   {
    "side": "se",
    "how": "shuttle",
-   "f": {
-    "en": [
-     "Coming back late? The night tuk-tuk from Flipper Bar takes you to the hotel for $5"
-    ],
-    "ru": [
-     "Возвращаетесь поздно? Ночной тук-тук от Flipper Bar довезёт до отеля за $5"
-    ],
-    "zh": [
-     "回来得晚？从 Flipper Bar 出发的夜间嘟嘟车 5 美元送您回酒店"
-    ],
-    "fr": [
-     "Vous rentrez tard ? Le tuk-tuk de nuit depuis le Flipper Bar vous ramène à l'hôtel pour 5 $"
-    ],
-    "it": [
-     "Rientrate tardi? Il tuk-tuk notturno dal Flipper Bar vi riporta in hotel per 5 $"
-    ],
-    "es": [
-     "¿Vuelve tarde? El tuk-tuk nocturno desde Flipper Bar le lleva al hotel por 5 $"
-    ]
+   "late": {
+    "en": "Coming back late? The night tuk-tuk from Flipper Bar takes you to the hotel for $5",
+    "ru": "Возвращаетесь поздно? Ночной тук-тук от Flipper Bar довезёт до отеля за $5",
+    "zh": "回来得晚？从 Flipper Bar 出发的夜间嘟嘟车 5 美元送您回酒店",
+    "fr": "Vous rentrez tard ? Le tuk-tuk de nuit depuis le Flipper Bar vous ramène à l'hôtel pour 5 $",
+    "it": "Rientrate tardi? Il tuk-tuk notturno dal Flipper Bar vi riporta in hotel per 5 $",
+    "es": "¿Vuelve tarde? El tuk-tuk nocturno desde Flipper Bar le lleva al hotel por 5 $"
    },
    "xy": [
     83.6,
@@ -1052,25 +1040,13 @@ window.CONTENT = {
   {
    "side": "se",
    "how": "shuttle",
-   "f": {
-    "en": [
-     "Coming back late? The night tuk-tuk from Flipper Bar takes you to the hotel for $5"
-    ],
-    "ru": [
-     "Возвращаетесь поздно? Ночной тук-тук от Flipper Bar довезёт до отеля за $5"
-    ],
-    "zh": [
-     "回来得晚？从 Flipper Bar 出发的夜间嘟嘟车 5 美元送您回酒店"
-    ],
-    "fr": [
-     "Vous rentrez tard ? Le tuk-tuk de nuit depuis le Flipper Bar vous ramène à l'hôtel pour 5 $"
-    ],
-    "it": [
-     "Rientrate tardi? Il tuk-tuk notturno dal Flipper Bar vi riporta in hotel per 5 $"
-    ],
-    "es": [
-     "¿Vuelve tarde? El tuk-tuk nocturno desde Flipper Bar le lleva al hotel por 5 $"
-    ]
+   "late": {
+    "en": "Coming back late? The night tuk-tuk from Flipper Bar takes you to the hotel for $5",
+    "ru": "Возвращаетесь поздно? Ночной тук-тук от Flipper Bar довезёт до отеля за $5",
+    "zh": "回来得晚？从 Flipper Bar 出发的夜间嘟嘟车 5 美元送您回酒店",
+    "fr": "Vous rentrez tard ? Le tuk-tuk de nuit depuis le Flipper Bar vous ramène à l'hôtel pour 5 $",
+    "it": "Rientrate tardi? Il tuk-tuk notturno dal Flipper Bar vi riporta in hotel per 5 $",
+    "es": "¿Vuelve tarde? El tuk-tuk nocturno desde Flipper Bar le lleva al hotel por 5 $"
    },
    "xy": [
     83.9,
