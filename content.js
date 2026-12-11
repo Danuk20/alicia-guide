@@ -615,6 +615,12 @@ window.CONTENT = {
    "cat": "beach",
    "icon": "sunset",
    "name": "Lonely Beach",
+   "img": "assets/g/lonely-1.webp",
+   "g": [
+    "assets/g/lonely-1.webp",
+    "assets/g/lonely-2.webp",
+    "assets/g/lonely-3.webp"
+   ],
    "tags": [
     "sunset"
    ],
